@@ -12,7 +12,7 @@ $lockout_email = $_SESSION["lockout_email"] ?? "your account";
 
     <?php include_once 'src/components/header.php'; ?>
 
-    <main class="relative w-full min-h-[calc(100vh-120px)] flex items-center justify-center overflow-hidden bg-slate-950 text-white py-12">
+    <main class="relative w-full flex-1 flex items-center justify-center bg-slate-950 text-white py-8">
         <div class="absolute inset-0 opacity-30">
             <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80" alt="Warehouse Background" class="w-full h-full object-cover">
         </div>

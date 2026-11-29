@@ -11,14 +11,14 @@ require_once 'src/controllers/auth/login_controller.php';
 
     <?php include_once 'src/components/header.php'; ?>
 
-    <main class="relative w-full min-h-[calc(100vh-73px)] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
+    <main class="relative w-full flex-1 flex items-center justify-center bg-slate-950 text-white">
         
         <div class="absolute inset-0 opacity-30">
             <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80" alt="Warehouse" class="w-full h-full object-cover">
         </div>
         <div class="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-slate-950/70 to-brand-darkblue/40 z-10"></div>
 
-        <div class="relative z-20 max-w-7xl mx-auto px-6 w-full py-12 lg:py-16">
+        <div class="relative z-20 max-w-7xl mx-auto px-6 w-full py-8">
             <div class="flex justify-center">
 
                 <div class="w-full max-w-md">
