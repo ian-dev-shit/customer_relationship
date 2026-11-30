@@ -200,7 +200,7 @@ $total_tickets = count($tickets_list);
             <label class="block font-bold text-slate-700">Generated Password</label>
             <button type="button" onclick="generatePassword()" class="text-[10px] font-bold text-indigo-600 hover:underline">Auto Generate</button>
           </div>
-          <input type="text" id="modal_password" name="password" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl font-mono text-indigo-600 font-bold focus:outline-none focus:border-indigo-500">
+          <input type="text" id="modal_password" name="password" required class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-mono text-indigo-600 font-bold focus:outline-none focus:border-indigo-500">
         </div>
 
       </div>

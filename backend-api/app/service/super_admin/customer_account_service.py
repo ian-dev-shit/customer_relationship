@@ -87,7 +87,11 @@ async def create_customer_portal_account_service(
         # =========================================================================
         # 7. Audit logs
         # =========================================================================
-        admin_email = current_admin_user.get("email") if current_admin_user else "system_admin"
+        admin_email = (
+            getattr(current_admin_user, "email", None)
+            or (current_admin_user.get("email") if isinstance(current_admin_user, dict) else None)
+            or "system_admin"
+        )
         
         await log_audit(
             user_email=admin_email,
