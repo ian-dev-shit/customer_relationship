@@ -26,15 +26,19 @@ def override_sales_agent():
 @pytest.mark.asyncio
 async def test_create_shipment_record_success(mock_supabase_sec):
     # 1. Mock inquiry lookup (Existing inquiry)
+    #    Gumagamit na ng .limit(1) ang service kaya list ang .data
     mock_inquiry_res = MagicMock()
-    mock_inquiry_res.data = {
-        "id": "inquiry-uuid-123",
-        "company_name": "Mega Freight Inc",
-        "contact_person": "Juan dela Cruz",
-        "email": "juan@mega.com",
-        "phone_number": "09123456789",
-        "pickup_datetime": "2026-11-15T10:00:00Z"
-    }
+    mock_inquiry_res.data = [
+        {
+            "id": "inquiry-uuid-123",
+            "inquiry_code": "INQ-1002",
+            "company_name": "Mega Freight Inc",
+            "contact_person": "Juan dela Cruz",
+            "email": "juan@mega.com",
+            "phone_number": "09123456789",
+            "pickup_datetime": "2026-11-15T10:00:00Z"
+        }
+    ]
 
     # 2. Mock shipment insert result
     mock_shipment_res = MagicMock()
@@ -46,21 +50,26 @@ async def test_create_shipment_record_success(mock_supabase_sec):
         }
     ]
 
+    # 2b. Walang existing shipment para sa inquiry (idempotency check)
+    mock_existing_shipment_res = MagicMock()
+    mock_existing_shipment_res.data = []
+
     # 3. Mock customer ticket check (Wala pang existing ticket)
     mock_ticket_res = MagicMock()
-    mock_ticket_res.data = None
+    mock_ticket_res.data = []
 
     # I-configure ang table side effect para sa inquiries, shipments, at customer_tickets tables
     def table_side_effect(table_name):
         table_mock = MagicMock()
         if table_name == "inquiries":
-            # Pwedeng magsilbi para sa select, update, at maybe_single
-            table_mock.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value = mock_inquiry_res
+            # .limit(1) na ang gamit ng service (hindi na .maybe_single())
+            table_mock.select.return_value.eq.return_value.limit.return_value.execute.return_value = mock_inquiry_res
             table_mock.update.return_value.eq.return_value.execute.return_value = MagicMock()
         elif table_name == "shipments":
+            table_mock.select.return_value.eq.return_value.limit.return_value.execute.return_value = mock_existing_shipment_res
             table_mock.insert.return_value.execute.return_value = mock_shipment_res
         elif table_name == "customer_tickets":
-            table_mock.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value = mock_ticket_res
+            table_mock.select.return_value.eq.return_value.limit.return_value.execute.return_value = mock_ticket_res
             table_mock.insert.return_value.execute.return_value = MagicMock()
         return table_mock
 
@@ -88,7 +97,7 @@ async def test_create_shipment_inquiry_not_found(mock_supabase_sec):
     mock_inquiry_res = MagicMock()
     mock_inquiry_res.data = None
 
-    mock_supabase_sec.table.return_value.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value = mock_inquiry_res
+    mock_supabase_sec.table.return_value.select.return_value.eq.return_value.limit.return_value.execute.return_value = mock_inquiry_res
 
     payload_dict = {
         "inquiry_id": "nonexistent-id",
@@ -127,7 +136,7 @@ def test_create_shipment_endpoint(mock_create_service, mock_security_supabase):
 
     try:
         response = client.post(
-            "/api/sales/shipments/",
+            "/api/sales/shipments/sender",
             json={
                 "inquiry_id": "inquiry-uuid-123",
                 "consignment_note_number": "CN-555444",

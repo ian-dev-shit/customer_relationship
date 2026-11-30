@@ -63,6 +63,21 @@ async def test_create_contract_and_pdf_success(
         "company_name": "Test Company Inc"
     }
 
+    # 3b. Mock customer profile lookup by email para sa _ensure_customer_profile
+    mock_profile_id_res = MagicMock()
+    mock_profile_id_res.data = [{"id": "cust-uuid-111"}]
+
+    # 3c. Mock inquiry lookup (kailangan na ng service para sa profile linking)
+    mock_inquiry_res = MagicMock()
+    mock_inquiry_res.data = {
+        "id": "inq-uuid-123",
+        "inquiry_code": "INQ-1002",
+        "company_name": "Test Company Inc",
+        "contact_person": "Juan dela Cruz",
+        "email": "customer@company.com",
+        "phone_number": "09123456789"
+    }
+
     # 4. Mock signed URL generation at storage upload
     mock_storage_client = MagicMock()
     mock_storage_client.from_.return_value.create_signed_url.return_value = {"signedURL": "https://supabase.co/signed-url"}
@@ -76,7 +91,10 @@ async def test_create_contract_and_pdf_success(
             table_mock.select.return_value.eq.return_value.execute.return_value = mock_existing_res
             table_mock.insert.return_value.execute.return_value = mock_insert_res
             table_mock.update.return_value.eq.return_value.execute.return_value = MagicMock()
+        elif table_name == "inquiries":
+            table_mock.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value = mock_inquiry_res
         elif table_name == "customer_profiles":
+            table_mock.select.return_value.eq.return_value.limit.return_value.execute.return_value = mock_profile_id_res
             table_mock.select.return_value.eq.return_value.maybe_single.return_value.execute.return_value = mock_customer_res
         return table_mock
 
@@ -96,7 +114,6 @@ async def test_create_contract_and_pdf_success(
         from app.schemas.sales_agent.sla_schema import SLACreateRequest
         payload = SLACreateRequest(
             inquiry_id="inq-uuid-123",
-            customer_id="cust-uuid-111",
             start_date=date(2026, 11, 1),
             end_date=date(2027, 11, 1),
             mode="air",
@@ -144,10 +161,9 @@ def test_create_sla_contract_endpoint(mock_create_service, mock_security_supabas
 
     try:
         response = client.post(
-            "/api/sales/sla/",
+            "/api/sales/sla/contract",
             json={
                 "inquiry_id": "inq-uuid-123",
-                "customer_id": "cust-uuid-111",
                 "start_date": "2026-11-01",
                 "end_date": "2027-11-01",
                 "mode": "air",
