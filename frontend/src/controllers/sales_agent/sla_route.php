@@ -1,5 +1,8 @@
 <?php
-session_start();
+// Iwasan ang "session already started" notice kapag kasama ng ibang controller.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/../../helpers/api_helper.php';
 
 // Siguraduhing naka-login at tamang role ang sales agent
@@ -31,7 +34,6 @@ if (!empty($_SESSION['sla_flash'])) {
 if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['action'] ?? '') === 'create_sla') {
     // Kunin at linisin ang mga input
     $inquiry_id    = trim($_POST['inquiry_id'] ?? '');
-    $customer_id   = trim($_POST['customer_id'] ?? '');
     $template_id   = trim($_POST['template_id'] ?? '');
     $mode          = trim($_POST['mode'] ?? '');
     $origin        = trim($_POST['origin'] ?? '');
@@ -39,6 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['action'] ?? '') === 'creat
     $rate_basis    = trim($_POST['rate_basis'] ?? '');
     $currency      = trim($_POST['currency'] ?? 'PHP') ?: 'PHP';
     $payment_terms = trim($_POST['payment_terms'] ?? '');
+    $sla_reason    = trim($_POST['sla_reason'] ?? '');
     $start_date    = trim($_POST['start_date'] ?? '');
     $end_date      = trim($_POST['end_date'] ?? '');
 
@@ -46,7 +49,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['action'] ?? '') === 'creat
     $missing = [];
     foreach ([
         'inquiry_id'    => $inquiry_id,
-        'customer_id'   => $customer_id,
         'mode'          => $mode,
         'origin'        => $origin,
         'destination'   => $destination,
@@ -66,7 +68,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['action'] ?? '') === 'creat
         // Buuin ang payload na tumutugma sa SLACreateRequest schema
         $payload = [
             'inquiry_id'              => $inquiry_id,
-            'customer_id'             => $customer_id,
             'template_id'             => $template_id !== '' ? $template_id : null,
             'start_date'              => $start_date,
             'end_date'                => $end_date,
@@ -94,7 +95,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['action'] ?? '') === 'creat
 
         if (in_array($response['status_code'], [200, 201], true)) {
             $data = $response['data']['data'] ?? [];
-            $_SESSION['sla_flash']['success'] = 'SLA Contract created successfully! Contract No: ' . ($data['contract_no'] ?? 'N/A');
+
+            // I-sync ang contract choice ng lead (para hindi mawala sa drawer).
+            $lead_update = make_api_request('/api/sales/leads/' . urlencode($inquiry_id), 'PUT', [
+                'contract_type' => 'sla',
+                'sla_reason'    => $sla_reason,
+            ], false, $headers);
+
+            $warning = '';
+            if (!in_array($lead_update['status_code'], [200, 201], true)) {
+                $warning = ' (Warning: lead contract details were not updated.)';
+            }
+
+            $_SESSION['sla_flash']['success'] = 'SLA Contract created successfully! Contract No: ' . ($data['contract_no'] ?? 'N/A') . $warning;
         } else {
             $detail = $response['data']['detail'] ?? $response['error'] ?? 'Failed to create SLA contract.';
             $_SESSION['sla_flash']['error'] = is_array($detail) ? json_encode($detail) : $detail;

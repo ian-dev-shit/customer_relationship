@@ -17,7 +17,6 @@ class InquiryUpdateSchema(BaseModel):
     handling: Optional[str] = None
     service: Optional[str] = None
 
-    customer_id: Optional[str] = None
     contract_type: Optional[str] = None  # e.g., 'standard_tc' o 'sla'
     sla_reason: Optional[str] = None
 

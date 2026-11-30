@@ -5,7 +5,6 @@ from decimal import Decimal
 
 class SLACreateRequest(BaseModel):
     inquiry_id: str
-    customer_id: str
     template_id: Optional[str] = None
     start_date: date
     end_date: date
