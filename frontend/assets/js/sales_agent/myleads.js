@@ -1,5 +1,8 @@
 // const FASTAPI_BASE_URL = "http://127.0.0.1:8000";
 
+// Lead na kasalukuyang nakabukas sa drawer (para sa shipment handoff)
+let currentLeadData = null;
+
 document.addEventListener('DOMContentLoaded', () => {
   const statusSelect = document.getElementById('modalStatusSelect');
   if (statusSelect) {
@@ -18,11 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Toggle SLA Reason field base sa Contract Type
+  // Toggle SLA Reason field base sa Contract Type, at buksan ang SLA modal.
   const contractTypeSelect = document.getElementById('modalContractTypeSelect');
   if (contractTypeSelect) {
     contractTypeSelect.addEventListener('change', function () {
       toggleSlaReason(this.value);
+
+      if (this.value === 'sla' && typeof window.openSlaModal === 'function') {
+        window.openSlaModal(currentLeadData);
+      }
     });
   }
 });
@@ -134,6 +141,8 @@ function displayValue(value) {
 
 function openViewModal(lead) {
   console.log("OPENING MODAL WITH DATA:", lead);
+
+  currentLeadData = lead;
 
   // 1. Lead ID at Header Info
   document.getElementById('modalLeadId').value = lead.id || lead.lead_id || '';
@@ -272,7 +281,15 @@ async function handleStatusUpdate(e) {
 
     if (response.ok) {
       closeViewModal();
-      location.reload();
+
+      // Kapag naging closed_won, i-redirect sa shipment modal. Ang
+      // ?shipment_for=<id> ang nagpapa-fetch ng fresh inquiry record sa
+      // shipment_controller.php (kasama ang existing consignment note).
+      if (newStatus === 'closed_won') {
+        window.location.href = `my_leads.php?shipment_for=${encodeURIComponent(leadId)}`;
+      } else {
+        location.reload();
+      }
     } else {
       const errData = await response.json();
       alert(`Update Failed: ${errData.detail || 'Could not update lead record.'}`);

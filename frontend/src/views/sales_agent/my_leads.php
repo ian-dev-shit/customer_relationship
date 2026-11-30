@@ -1,6 +1,8 @@
 <?php
 
 require_once '../../controllers/sales_agent/leads.php';
+require_once '../../controllers/sales_agent/shipment_controller.php';
+require_once '../../controllers/sales_agent/sla_route.php';
 
 $page_title = "My Leads · PRIORITY HANDLING";
 $pageTitle  = "My Leads";
@@ -40,6 +42,38 @@ include_once '../../includes/header.php';
         <p class="text-xs text-slate-500 mt-1">Manage, qualify and close your inquiries. Welcome Back, <?php echo htmlspecialchars($_SESSION['first_name'] ?? 'Agent'); ?>!</p>
     </div>
 
+    <?php if (!empty($shipment_success)): ?>
+        <!-- SHIPMENT SUCCESS BANNER -->
+        <div class="mb-6 flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+            <i class="fa-solid fa-circle-check mt-0.5"></i>
+            <span><?php echo htmlspecialchars($shipment_success); ?></span>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($shipment_error)): ?>
+        <!-- SHIPMENT ERROR BANNER -->
+        <div class="mb-6 flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+            <span><?php echo htmlspecialchars($shipment_error); ?></span>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($sla_success)): ?>
+        <!-- SLA SUCCESS BANNER -->
+        <div class="mb-6 flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+            <i class="fa-solid fa-circle-check mt-0.5"></i>
+            <span><?php echo htmlspecialchars($sla_success); ?></span>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($sla_error)): ?>
+        <!-- SLA ERROR BANNER -->
+        <div class="mb-6 flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+            <span><?php echo htmlspecialchars($sla_error); ?></span>
+        </div>
+    <?php endif; ?>
+
     <!-- FILTER BAR -->
     <?php include_once 'components/leads/filter_bar.php'; ?>
 
@@ -51,6 +85,8 @@ include_once '../../includes/header.php';
     <?php include_once 'components/leads/new_lead_modal.php'; ?>
     <?php include_once 'components/leads/quotation_modal.php'; ?>
     <?php include_once 'components/leads/contact_modal.php'; ?>
+    <?php include_once 'components/leads/shipment_modal.php'; ?>
+    <?php include_once 'components/leads/sla_modal.php'; ?>
 
 </main>
 

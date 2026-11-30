@@ -8,7 +8,7 @@ shipment_router = APIRouter(
     tags=["Sales Shipments & Waybill"]
 )
 
-@shipment_router.post("/", status_code=status.HTTP_201_CREATED)
+@shipment_router.post("/sender", status_code=status.HTTP_201_CREATED)
 async def create_shipment(
     payload: ShipmentCreateSchema,
     request: Request,
@@ -25,6 +25,6 @@ async def create_shipment(
     
     return {
         "success": True,
-        "message": "Shipment created successfully and inquiry marked as closed_won.",
+        "message": "Shipment created successfully. Consignment note and shipper reference were auto-generated, and inquiry marked as closed_won.",
         "data": new_shipment
     }

@@ -3,7 +3,7 @@ from typing import Optional
 
 class ShipmentCreateSchema(BaseModel):
     inquiry_id: str = Field(..., description="UUID ng existing inquiry na naging closed_won")
-    consignment_note_number: str = Field(..., description="Natatanging tracking / consignment number")
+    consignment_note_number: Optional[str] = Field(None, description="Natatanging tracking / consignment number (auto-generated kung blangko)")
     shipper_reference: Optional[str] = None
     
     # Consignee (Receiver) Details
