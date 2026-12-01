@@ -10,7 +10,7 @@
     
     <!-- Search Bar -->
     <div class="relative w-full md:w-80">
-      <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+      <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-[var(--color-text-muted)]">
         <i class="fa-solid fa-magnifying-glass text-xs"></i>
       </span>
       <input 

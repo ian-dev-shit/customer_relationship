@@ -212,7 +212,7 @@ class SidebarService
                             'icon' => 'fa-users-line', 
                             'url' => '/src/views/sales_agent/my_leads.php', 
                             'badge' => (string)$leads, 
-                            'badgeColor' => 'bg-purple-500/20 text-purple-400'
+                            'badgeColor' => 'bg-white/10 text-[var(--color-accent-300)]'
                         ],
                         'SLA Contracts' => ['label' => 'SLA Contracts', 
                                      'icon' => 'fa-columns', 

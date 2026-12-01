@@ -17,16 +17,17 @@ if (!function_exists('getSlaStatusBadge')) {
     {
         switch (strtolower(trim((string) $status))) {
             case 'active':
-                return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+                return 'fs-badge--success';
             case 'pending':
-                return 'bg-amber-100 text-amber-700 border-amber-200';
+                return 'fs-badge--warning';
             case 'expired':
-                return 'bg-rose-100 text-rose-700 border-rose-200';
+            case 'overdue':
+                return 'fs-badge--critical';
             case 'cancelled':
             case 'canceled':
-                return 'bg-slate-100 text-slate-700 border-slate-200';
+                return 'fs-badge--neutral';
             default:
-                return 'bg-blue-100 text-blue-700 border-blue-200';
+                return 'fs-badge--info';
         }
     }
 }
@@ -38,20 +39,20 @@ if ($has_result && !empty($sla_contract['created_at'])) {
 ?>
 
 <!-- SLA CHECK TABLE CARD -->
-<div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" id="slaCheckCard">
+<div class="fs-card overflow-hidden" id="slaCheckCard">
 
     <!-- CARD HEADER -->
-    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="fs-card__head flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-            <h3 class="text-lg font-extrabold text-slate-900">SLA Contract Lookup</h3>
-            <p class="text-xs text-slate-500">I-type ang Inquiry ID para i-check kung may existing na SLA contract</p>
+            <h3 class="text-base font-semibold text-[var(--color-text)]">SLA contract lookup</h3>
+            <p class="text-xs text-[var(--color-text-muted)]">I-type ang Inquiry ID para i-check kung may existing na SLA contract</p>
         </div>
 
         <!-- LOOKUP FORM (targets GET /api/sales/sla/check/{inquiry_id}) -->
         <form id="slaLookupForm" method="GET" action="sla_contracts.php" class="flex items-center gap-2 w-full sm:w-auto">
             <input type="text" id="slaInquiryInput" name="inquiry_id" value="<?php echo htmlspecialchars($inquiry_id); ?>" placeholder="Inquiry ID..."
-                   class="flex-1 sm:w-64 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all" />
-            <button type="submit" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap">
+                   class="fs-input flex-1 sm:w-64" />
+            <button type="submit" class="fs-btn fs-btn--primary whitespace-nowrap">
                 <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
                 <span>Check</span>
             </button>
@@ -80,55 +81,55 @@ if ($has_result && !empty($sla_contract['created_at'])) {
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3">
                 <i class="fa-solid fa-file-circle-xmark text-lg"></i>
             </div>
-            <h4 class="text-sm font-bold text-slate-800">Walang SLA Contract na nahanap</h4>
-            <p class="text-xs text-slate-500 mt-1">Walang existing na SLA contract para sa Inquiry ID <span class="font-semibold text-slate-700"><?php echo htmlspecialchars($inquiry_id); ?></span>.</p>
+            <h4 class="text-sm font-semibold text-[var(--color-text)]">Walang SLA Contract na nahanap</h4>
+            <p class="mt-1 text-xs text-[var(--color-text-muted)]">Walang existing na SLA contract para sa Inquiry ID <span class="font-semibold text-slate-700"><?php echo htmlspecialchars($inquiry_id); ?></span>.</p>
         <?php else: ?>
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center mx-auto mb-3">
                 <i class="fa-solid fa-file-shield text-lg"></i>
             </div>
-            <h4 class="text-sm font-bold text-slate-800">Mag-check ng SLA Contract</h4>
-            <p class="text-xs text-slate-500 mt-1">I-type ang Inquiry ID sa itaas at pindutin ang "Check" para makita ang detalye.</p>
+            <h4 class="text-sm font-semibold text-[var(--color-text)]">Mag-check ng SLA Contract</h4>
+            <p class="mt-1 text-xs text-[var(--color-text-muted)]">I-type ang Inquiry ID sa itaas at pindutin ang "Check" para makita ang detalye.</p>
         <?php endif; ?>
     </div>
 
     <!-- RESULT TABLE -->
     <div id="slaTableWrap" class="<?php echo $has_result ? '' : 'hidden'; ?> overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-100">
+        <table class="fs-table">
+            <thead class="fs-thead">
                 <tr>
-                    <th class="py-3 px-4">Contract No</th>
-                    <th class="py-3 px-4">Inquiry ID</th>
-                    <th class="py-3 px-4">Status</th>
-                    <th class="py-3 px-4">Created</th>
-                    <th class="py-3 px-4">PDF</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
+                    <th>Contract No</th>
+                    <th>Inquiry ID</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>PDF</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
-            <tbody id="slaTableBody" class="divide-y divide-slate-100 text-sm">
+            <tbody id="slaTableBody" class="text-sm">
                 <?php if ($has_result): $status_raw = $sla_contract['status'] ?? '—'; ?>
                     <tr>
-                        <td class="py-3 px-4 font-semibold text-slate-800"><?php echo htmlspecialchars($sla_contract['contract_no'] ?? '—'); ?></td>
-                        <td class="py-3 px-4 text-slate-600"><?php echo htmlspecialchars($inquiry_id); ?></td>
-                        <td class="py-3 px-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-semibold capitalize <?php echo getSlaStatusBadge($status_raw); ?>">
+                        <td class="fs-td font-semibold text-[var(--color-text)]"><?php echo htmlspecialchars($sla_contract['contract_no'] ?? '—'); ?></td>
+                        <td class="fs-td"><?php echo htmlspecialchars($inquiry_id); ?></td>
+                        <td class="fs-td">
+                            <span class="fs-badge <?php echo getSlaStatusBadge($status_raw); ?> capitalize">
                                 <?php echo htmlspecialchars($status_raw); ?>
                             </span>
                         </td>
-                        <td class="py-3 px-4 text-slate-600"><?php echo htmlspecialchars($created_label); ?></td>
-                        <td class="py-3 px-4 text-slate-600 max-w-[220px]">
+                        <td class="fs-td"><?php echo htmlspecialchars($created_label); ?></td>
+                        <td class="fs-td max-w-[220px]">
                             <?php if (!empty($sla_contract['pdf_path'])): ?>
                                 <span class="inline-flex items-center gap-1.5 max-w-[220px] truncate" title="<?php echo htmlspecialchars($sla_contract['pdf_path']); ?>">
                                     <i class="fa-solid fa-file-pdf text-rose-500"></i>
                                     <span class="truncate"><?php echo htmlspecialchars(basename($sla_contract['pdf_path'])); ?></span>
                                 </span>
                             <?php else: ?>
-                                <span class="text-slate-400 italic">Not generated</span>
+                                <span class="text-[var(--color-text-muted)] italic">Not generated</span>
                             <?php endif; ?>
                         </td>
-                        <td class="py-3 px-4 text-center">
+                        <td class="fs-td text-center">
                             <?php if (!empty($sla_contract['pdf_path'])): ?>
                                 <button type="button" data-copy-pdf="<?php echo htmlspecialchars($sla_contract['pdf_path']); ?>" onclick="copySlaPdfPath(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold transition">
+                                        class="fs-btn fs-btn--secondary fs-btn--sm">
                                     <i class="fa-regular fa-copy"></i> Copy Path
                                 </button>
                             <?php else: ?>

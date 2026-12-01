@@ -220,6 +220,18 @@ php -S localhost:8080
 
 When running the frontend outside Docker, set `INTERNAL_API_URL=http://localhost:8000` and `PUBLIC_API_URL=http://localhost:8000` in `frontend/.env`.
 
+### Frontend styling
+
+Tailwind is compiled, not loaded from a CDN. If you change any `class="..."` attribute, rebuild and commit the output:
+
+```bash
+cd frontend
+npm ci
+npm run build:css   # writes assets/css/tailwind.css
+```
+
+See [`frontend/TAILWIND.md`](frontend/TAILWIND.md) for load order and details. CI verifies that the committed `assets/css/tailwind.css` matches the source.
+
 ## Tests
 
 Run the backend test suite:

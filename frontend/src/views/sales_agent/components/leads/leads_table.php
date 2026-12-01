@@ -17,77 +17,93 @@ if (!function_exists('noneText')) {
         $placeholders = ['', 'string', 'null', 'undefined', 'n/a', 'none'];
 
         if (in_array(strtolower($s), $placeholders, true)) {
-            return '<span class="text-slate-400 italic">None</span>';
+            return '<span class="italic text-[var(--color-text-muted)]">None</span>';
         }
 
         return htmlspecialchars($s);
     }
 }
+
+/** Age / SLA tone: the only place where urgency colour is applied. */
+if (!function_exists('leadAgeMeta')) {
+    function leadAgeMeta(?int $daysOld, bool $isClosed): array
+    {
+        if ($isClosed) {
+            return ['label' => 'Closed', 'tone' => 'fs-badge--neutral'];
+        }
+        if ($daysOld === null) {
+            return ['label' => 'No date', 'tone' => 'fs-badge--neutral'];
+        }
+        if ($daysOld <= 1) {
+            return ['label' => 'Fresh', 'tone' => 'fs-badge--success'];
+        }
+        if ($daysOld <= 3) {
+            return ['label' => $daysOld . 'd', 'tone' => 'fs-badge--warning'];
+        }
+        return ['label' => $daysOld . 'd overdue', 'tone' => 'fs-badge--critical'];
+    }
+}
 ?>
 
 <!-- LEADS TABLE CARD -->
-<div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+<div class="fs-card overflow-hidden">
 
     <!-- CARD HEADER -->
-    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="fs-card__head flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-            <h3 class="text-lg font-extrabold text-slate-900">Inquiry Leads Directory</h3>
-            <p class="text-xs text-slate-500">Manage status updates and customer inquiries</p>
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Inquiry leads</h3>
+            <p class="mt-0.5 text-xs text-[var(--color-text-muted)]">Manage status updates, quotes and follow-ups</p>
         </div>
-        <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80 w-fit">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span><?= count($leads_list) ?> shown on page <?= (int) $page ?></span>
+        <div class="flex w-fit items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-sunken)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)]">
+            <span class="fs-dot fs-dot--success" aria-hidden="true"></span>
+            <span class="fs-num"><?= count($leads_list) ?> shown</span>
+            <span class="text-[var(--color-text-muted)]" aria-hidden="true">·</span>
+            <span>Page <?= (int) $page ?></span>
         </div>
     </div>
 
     <?php if (!empty($leads_error)): ?>
         <!-- ERROR STATE -->
         <div class="p-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--status-critical-bg)] text-[var(--status-critical-fg)]">
+                <i class="fa-solid fa-triangle-exclamation text-lg" aria-hidden="true"></i>
             </div>
-            <h4 class="text-sm font-bold text-slate-800">Couldn't load leads</h4>
-            <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto"><?= htmlspecialchars($leads_error) ?></p>
-            <a href="my_leads.php" class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
-                <i class="fa-solid fa-rotate-right text-[11px]"></i> Retry
+            <h4 class="text-sm font-semibold text-[var(--color-text)]">Couldn't load leads</h4>
+            <p class="mx-auto mt-1 max-w-md text-xs text-[var(--color-text-muted)]"><?= htmlspecialchars($leads_error) ?></p>
+            <a href="my_leads.php" class="fs-btn fs-btn--primary mt-4">
+                <i class="fa-solid fa-rotate-right text-[11px]" aria-hidden="true"></i> Retry
             </a>
         </div>
 
     <?php elseif (empty($leads_list)): ?>
         <!-- EMPTY STATE -->
         <div class="p-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-inbox text-lg"></i>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] text-[var(--color-text-muted)]">
+                <i class="fa-solid fa-inbox text-lg" aria-hidden="true"></i>
             </div>
-            <h4 class="text-sm font-bold text-slate-800">No inquiries found</h4>
-            <p class="text-xs text-slate-500 mt-1">Try changing the status filter or search keyword.</p>
-            <button type="button" onclick="openLeadModal()" class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition active:scale-95">
-                <i class="fa-solid fa-plus text-[11px]"></i> Add New Lead
+            <h4 class="text-sm font-semibold text-[var(--color-text)]">No inquiries found</h4>
+            <p class="mt-1 text-xs text-[var(--color-text-muted)]">Try changing the status filter or search keyword.</p>
+            <button type="button" onclick="openLeadModal()" class="fs-btn fs-btn--primary mt-4">
+                <i class="fa-solid fa-plus text-[11px]" aria-hidden="true"></i> Add new lead
             </button>
         </div>
 
     <?php else: ?>
 
-        <!-- DESKTOP TABLE -->
-        <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead class="sticky top-0 z-10 bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-100">
+        <!-- DESKTOP TABLE — decision order: client → lane → status → SLA → value → action -->
+        <div class="hidden max-h-[calc(100vh-19rem)] overflow-auto md:block">
+            <table class="fs-table">
+                <thead class="fs-thead">
                     <tr>
-                        <th class="py-3 px-4">Inquiry Code</th>
-                        <th class="py-3 px-4">Company &amp; Contact</th>
-                        <th class="py-3 px-4">Email</th>
-                        <th class="py-3 px-4">Phone</th>
-                        <th class="py-3 px-4">Service Type</th>
-                        <th class="py-3 px-4">Cargo Details</th>
-                        <th class="py-3 px-4">Handling</th>
-                        <th class="py-3 px-4">Estimated Price</th>
-                        <th class="py-3 px-4">Status</th>
-                        <th class="py-3 px-4">Age</th>
-                        <th class="py-3 px-4">Date Submitted</th>
-                        <th class="py-3 px-4 text-center">Actions</th>
+                        <th scope="col">Client / Inquiry</th>
+                        <th scope="col">Lane</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">SLA</th>
+                        <th scope="col" class="text-right">Est. value</th>
+                        <th scope="col" class="text-right"><span class="sr-only">Actions</span></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-sm">
+                <tbody>
                     <?php foreach ($leads_list as $lead):
                         $leadJson = htmlspecialchars(json_encode($lead, JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES, 'UTF-8');
 
@@ -97,98 +113,96 @@ if (!function_exists('noneText')) {
 
                         $createdAt = !empty($lead['created_at']) ? strtotime($lead['created_at']) : null;
                         $daysOld   = $createdAt ? (int) floor((time() - $createdAt) / 86400) : null;
+                        $age       = leadAgeMeta($daysOld, $isClosed);
 
-                        $emailRaw  = $lead['email'] ?? '';
-                        $phoneRaw  = $lead['phone_number'] ?? $lead['phone'] ?? '';
-                        $cargoRaw  = $lead['cargo_details'] ?? $lead['initial_inquiry_text'] ?? '';
                         $amountRaw = $lead['estimated_amount'] ?? $lead['estimated_price'] ?? null;
                         $hasAmount = ($amountRaw !== null && $amountRaw !== '' && (float) $amountRaw > 0);
 
-                        // Age / SLA chip
-                        if ($isClosed) {
-                            $ageChip = '<span class="text-[11px] font-semibold text-slate-400">Closed</span>';
-                        } elseif ($daysOld === null) {
-                            $ageChip = '<span class="text-[11px] font-semibold text-slate-400 italic">None</span>';
-                        } elseif ($daysOld <= 1) {
-                            $ageChip = '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-700 border border-emerald-200">Fresh</span>';
-                        } elseif ($daysOld <= 3) {
-                            $ageChip = '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap bg-amber-100 text-amber-700 border border-amber-200">' . $daysOld . 'd</span>';
-                        } else {
-                            $ageChip = '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap bg-rose-100 text-rose-700 border border-rose-200">' . $daysOld . 'd overdue</span>';
-                        }
+                        $origin      = trim((string) ($lead['origin'] ?? ''));
+                        $destination = trim((string) ($lead['destination'] ?? ''));
+                        $service     = trim((string) ($lead['service_type'] ?? ''));
+                        $handling    = trim((string) ($lead['handling'] ?? ''));
+                        $statusLabel = function_exists('getLeadStatusLabel')
+                            ? getLeadStatusLabel($statusRaw)
+                            : ucfirst(str_replace('_', ' ', $statusRaw));
                     ?>
-                        <tr class="hover:bg-slate-50/80 transition border-l-2 border-transparent hover:border-indigo-400">
-
-                            <!-- INQUIRY CODE -->
-                            <td class="py-4 px-4 font-bold text-purple-600 align-top whitespace-nowrap">
-                                <?= htmlspecialchars($lead['inquiry_code'] ?? 'INQ-' . substr($lead['id'] ?? '', 0, 8)) ?>
+                        <tr>
+                            <!-- CLIENT / INQUIRY (primary identity) -->
+                            <td class="fs-td">
+                                <div class="font-semibold text-[var(--color-text)]">
+                                    <?= noneText($lead['company_name'] ?? null) ?>
+                                </div>
+                                <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                                    <span class="text-[var(--color-text-secondary)]"><?= noneText($lead['contact_person'] ?? null) ?></span>
+                                    <span class="font-mono text-[11px] text-[var(--color-text-muted)]">
+                                        <?= htmlspecialchars($lead['inquiry_code'] ?? 'INQ-' . substr($lead['id'] ?? '', 0, 8)) ?>
+                                    </span>
+                                </div>
                             </td>
 
-                            <!-- COMPANY & CONTACT -->
-                            <td class="py-4 px-4 align-top">
-                                <div class="font-bold text-slate-800"><?= noneText($lead['company_name'] ?? null) ?></div>
-                                <div class="text-xs text-slate-500"><?= noneText($lead['contact_person'] ?? null) ?></div>
-                            </td>
-
-                            <!-- EMAIL -->
-                            <td class="py-4 px-4 text-slate-600 align-top"><?= noneText($emailRaw) ?></td>
-
-                            <!-- PHONE -->
-                            <td class="py-4 px-4 text-slate-600 align-top whitespace-nowrap"><?= noneText($phoneRaw) ?></td>
-
-                            <!-- SERVICE TYPE + ROUTE -->
-                            <td class="py-4 px-4 text-slate-600 font-medium align-top">
-                                <?= noneText($lead['service_type'] ?? null) ?>
-                                <?php if (!empty($lead['origin']) && !empty($lead['destination'])): ?>
-                                    <div class="text-xs text-slate-400"><?= htmlspecialchars($lead['origin']) ?> &#10132; <?= htmlspecialchars($lead['destination']) ?></div>
-                                <?php endif; ?>
-                            </td>
-
-                            <!-- CARGO DETAILS -->
-                            <td class="py-4 px-4 text-slate-600 align-top max-w-[240px]">
-                                <div class="line-clamp-2" title="<?= htmlspecialchars((string) $cargoRaw) ?>"><?= noneText($cargoRaw) ?></div>
-                            </td>
-
-                            <!-- HANDLING -->
-                            <td class="py-4 px-4 text-slate-600 font-medium align-top"><?= noneText($lead['handling'] ?? null) ?></td>
-
-                            <!-- ESTIMATED PRICE -->
-                            <td class="py-4 px-4 font-bold text-slate-800 align-top whitespace-nowrap">
-                                <?= $hasAmount ? '&#8369;' . number_format((float) $amountRaw, 2) : '<span class="text-slate-400 italic font-normal">None</span>' ?>
+                            <!-- LANE -->
+                            <td class="fs-td">
+                                <div class="flex items-center gap-1.5 text-[var(--color-text)]">
+                                    <?php if ($origin !== '' && $destination !== ''): ?>
+                                        <span><?= htmlspecialchars($origin) ?></span>
+                                        <span class="text-[var(--color-text-muted)]" aria-hidden="true">→</span>
+                                        <span><?= htmlspecialchars($destination) ?></span>
+                                    <?php else: ?>
+                                        <span class="italic text-[var(--color-text-muted)]">No lane</span>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="mt-0.5 truncate text-xs text-[var(--color-text-muted)]">
+                                    <?= $service !== '' ? htmlspecialchars($service) : 'Service not set' ?>
+                                    <?php if ($handling !== ''): ?> · <?= htmlspecialchars($handling) ?><?php endif; ?>
+                                </div>
                             </td>
 
                             <!-- STATUS -->
-                            <td class="py-4 px-4 align-top">
-                                <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold border tracking-wide whitespace-nowrap leading-none <?= getLeadStatusBadge($statusRaw) ?>">
-                                    <?= htmlspecialchars(strtoupper(str_replace('_', ' ', $statusRaw))) ?>
+                            <td class="fs-td">
+                                <span class="fs-badge <?= getLeadStatusBadge($statusRaw) ?>">
+                                    <?= htmlspecialchars($statusLabel) ?>
                                 </span>
                             </td>
 
-                            <!-- AGE / SLA -->
-                            <td class="py-4 px-4 align-top whitespace-nowrap"><?= $ageChip ?></td>
+                            <!-- SLA -->
+                            <td class="fs-td">
+                                <span class="fs-badge <?= $age['tone'] ?>"
+                                      <?= $createdAt ? 'title="Submitted ' . date('M d, Y h:i A', $createdAt) . '"' : '' ?>>
+                                    <?= htmlspecialchars($age['label']) ?>
+                                </span>
+                            </td>
 
-                            <!-- DATE SUBMITTED -->
-                            <td class="py-4 px-4 text-xs text-slate-500 align-top whitespace-nowrap">
-                                <?= $createdAt ? date('M d, Y • h:i A', $createdAt) : '<span class="text-slate-400 italic">None</span>' ?>
+                            <!-- VALUE -->
+                            <td class="fs-td text-right">
+                                <?php if ($hasAmount): ?>
+                                    <span class="fs-num font-semibold text-[var(--color-text)]">
+                                        &#8369;<?= number_format((float) $amountRaw, 2) ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span class="italic text-[var(--color-text-muted)]">None</span>
+                                <?php endif; ?>
                             </td>
 
                             <!-- ACTIONS -->
-                            <td class="py-4 px-4 align-top">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    <button type="button" onclick='openViewModal(<?= $leadJson ?>)'
-                                            title="View &amp; Manage"
-                                            class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-bold rounded-xl text-xs border border-indigo-100 transition active:scale-95 inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-eye text-[11px]"></i> View
-                                    </button>
+                            <td class="fs-td">
+                                <div class="flex items-center justify-end gap-1.5">
                                     <button type="button" onclick='openQuotationModal(<?= $leadJson ?>)'
-                                            title="Send Quote"
-                                            class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition active:scale-95 inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-file-invoice-dollar text-[11px]"></i>
+                                            class="fs-btn fs-btn--primary fs-btn--sm"
+                                            aria-label="Create quotation for <?= htmlspecialchars($lead['company_name'] ?? 'this lead') ?>">
+                                        <i class="fa-solid fa-file-invoice-dollar text-[11px]" aria-hidden="true"></i>
+                                        <span class="hidden lg:inline">Quote</span>
+                                    </button>
+                                    <button type="button" onclick='openViewModal(<?= $leadJson ?>)'
+                                            class="fs-icon-btn"
+                                            title="View and manage"
+                                            aria-label="View and manage <?= htmlspecialchars($lead['company_name'] ?? 'this lead') ?>">
+                                        <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
                                     </button>
                                     <button type="button" onclick='openContactModal(<?= $leadJson ?>)'
-                                            title="Email / Call"
-                                            class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl text-xs font-bold transition active:scale-95 inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-address-book text-[11px]"></i>
+                                            class="fs-icon-btn"
+                                            title="Email or call"
+                                            aria-label="Contact <?= htmlspecialchars($lead['contact_person'] ?? 'this lead') ?>">
+                                        <i class="fa-solid fa-address-book text-xs" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </td>
@@ -199,7 +213,7 @@ if (!function_exists('noneText')) {
         </div>
 
         <!-- MOBILE CARDS -->
-        <div class="md:hidden divide-y divide-slate-100">
+        <div class="divide-y divide-[var(--color-border)] md:hidden">
             <?php foreach ($leads_list as $lead):
                 $leadJson     = htmlspecialchars(json_encode($lead, JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES, 'UTF-8');
                 $statusRaw    = $lead['status'] ?? 'new_inquiry';
@@ -207,85 +221,75 @@ if (!function_exists('noneText')) {
                 $isClosed     = in_array($statusClean, ['closed_won', 'closed_lost']);
                 $createdAt    = !empty($lead['created_at']) ? strtotime($lead['created_at']) : null;
                 $daysOld      = $createdAt ? (int) floor((time() - $createdAt) / 86400) : null;
+                $age          = leadAgeMeta($daysOld, $isClosed);
 
-                $emailRaw     = $lead['email'] ?? '';
-                $phoneRaw     = $lead['phone_number'] ?? $lead['phone'] ?? '';
-                $cargoRaw     = $lead['cargo_details'] ?? $lead['initial_inquiry_text'] ?? '';
                 $amountRaw    = $lead['estimated_amount'] ?? $lead['estimated_price'] ?? null;
                 $hasAmount    = ($amountRaw !== null && $amountRaw !== '' && (float) $amountRaw > 0);
+                $statusLabel  = function_exists('getLeadStatusLabel')
+                    ? getLeadStatusLabel($statusRaw)
+                    : ucfirst(str_replace('_', ' ', $statusRaw));
             ?>
-                <div class="p-4 active:bg-slate-50 transition cursor-pointer" onclick='openViewModal(<?= $leadJson ?>)'>
+                <button type="button" class="w-full p-4 text-left transition-colors active:bg-[var(--color-surface-sunken)]"
+                        onclick='openViewModal(<?= $leadJson ?>)'>
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="font-bold text-slate-800 truncate"><?= noneText($lead['company_name'] ?? null) ?></div>
-                            <div class="text-xs text-slate-500 truncate"><?= noneText($lead['contact_person'] ?? null) ?></div>
+                            <div class="truncate font-semibold text-[var(--color-text)]"><?= noneText($lead['company_name'] ?? null) ?></div>
+                            <div class="truncate text-xs text-[var(--color-text-muted)]"><?= noneText($lead['contact_person'] ?? null) ?></div>
                         </div>
-                        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[10px] font-bold border tracking-wide whitespace-nowrap leading-none <?= getLeadStatusBadge($statusRaw) ?>">
-                            <?= htmlspecialchars(strtoupper(str_replace('_', ' ', $statusRaw))) ?>
+                        <span class="fs-badge <?= getLeadStatusBadge($statusRaw) ?>"><?= htmlspecialchars($statusLabel) ?></span>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                        <span class="font-mono font-semibold text-[var(--color-text-secondary)]"><?= htmlspecialchars($lead['inquiry_code'] ?? 'INQ') ?></span>
+                        <span class="fs-num font-semibold text-[var(--color-text)]">
+                            <?= $hasAmount ? '&#8369;' . number_format((float) $amountRaw, 2) : '<span class="italic font-normal text-[var(--color-text-muted)]">None</span>' ?>
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between mt-3 text-xs">
-                        <span class="font-mono font-bold text-purple-600"><?= htmlspecialchars($lead['inquiry_code'] ?? 'INQ') ?></span>
-                        <span class="font-bold text-slate-800">
-                            <?= $hasAmount ? '&#8369;' . number_format((float) $amountRaw, 2) : '<span class="text-slate-400 italic font-normal">None</span>' ?>
-                        </span>
+                    <div class="mt-2 flex items-center justify-between text-[11px]">
+                        <span class="text-[var(--color-text-muted)]"><?= noneText($lead['service_type'] ?? null) ?></span>
+                        <span class="fs-badge <?= $age['tone'] ?>"><?= htmlspecialchars($age['label']) ?></span>
                     </div>
 
-                    <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
-                        <span><?= noneText($lead['service_type'] ?? null) ?></span>
-                        <span>
-                            <?php if ($isClosed): ?>Closed
-                            <?php elseif ($daysOld === null): ?><span class="italic">None</span>
-                            <?php elseif ($daysOld <= 1): ?><span class="text-emerald-600 font-bold">Fresh</span>
-                            <?php elseif ($daysOld <= 3): ?><span class="text-amber-600 font-bold"><?= $daysOld ?>d</span>
-                            <?php else: ?><span class="text-rose-600 font-bold whitespace-nowrap"><?= $daysOld ?>d overdue</span>
-                            <?php endif; ?>
-                        </span>
-                    </div>
-
-                    <!-- EMAIL / PHONE / CARGO -->
-                    <div class="mt-3 space-y-1.5 text-[11px] text-slate-500 border-t border-slate-100 pt-3">
+                    <div class="mt-3 space-y-1.5 border-t border-[var(--color-border)] pt-3 text-[11px] text-[var(--color-text-secondary)]">
                         <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-slate-400 w-3.5 text-center"></i>
-                            <span class="truncate"><?= noneText($emailRaw) ?></span>
+                            <i class="fa-solid fa-envelope w-3.5 text-center text-[var(--color-text-muted)]" aria-hidden="true"></i>
+                            <span class="truncate"><?= noneText($lead['email'] ?? null) ?></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-phone text-slate-400 w-3.5 text-center"></i>
-                            <span class="truncate"><?= noneText($phoneRaw) ?></span>
+                            <i class="fa-solid fa-phone w-3.5 text-center text-[var(--color-text-muted)]" aria-hidden="true"></i>
+                            <span class="truncate"><?= noneText($lead['phone_number'] ?? $lead['phone'] ?? null) ?></span>
                         </div>
                         <div class="flex items-start gap-2">
-                            <i class="fa-solid fa-box-open text-slate-400 w-3.5 text-center mt-0.5"></i>
-                            <span class="line-clamp-2"><?= noneText($cargoRaw) ?></span>
+                            <i class="fa-solid fa-box-open mt-0.5 w-3.5 text-center text-[var(--color-text-muted)]" aria-hidden="true"></i>
+                            <span class="line-clamp-2"><?= noneText($lead['cargo_details'] ?? $lead['initial_inquiry_text'] ?? null) ?></span>
                         </div>
                     </div>
-                </div>
+                </button>
             <?php endforeach; ?>
         </div>
 
         <!-- PAGINATION FOOTER -->
-        <div class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <div>Page <strong><?= (int) $page ?></strong></div>
+        <div class="flex items-center justify-between border-t border-[var(--color-border)] p-4 text-xs text-[var(--color-text-secondary)]">
+            <div>Page <strong class="fs-num"><?= (int) $page ?></strong></div>
             <div class="flex items-center gap-2">
                 <?php if ($has_prev): ?>
-                    <a href="<?= htmlspecialchars(leadsFilterUrl(['page' => $page - 1])) ?>"
-                       class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-chevron-left text-[10px]"></i> Previous
+                    <a href="<?= htmlspecialchars(leadsFilterUrl(['page' => $page - 1])) ?>" class="fs-btn fs-btn--secondary fs-btn--sm no-underline">
+                        <i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i> Previous
                     </a>
                 <?php else: ?>
-                    <span class="px-3.5 py-1.5 bg-slate-50 border border-slate-100 rounded-lg font-semibold text-slate-300 cursor-not-allowed inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-chevron-left text-[10px]"></i> Previous
+                    <span class="fs-btn fs-btn--ghost fs-btn--sm cursor-not-allowed opacity-50">
+                        <i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i> Previous
                     </span>
                 <?php endif; ?>
 
                 <?php if ($has_next): ?>
-                    <a href="<?= htmlspecialchars(leadsFilterUrl(['page' => $page + 1])) ?>"
-                       class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold hover:bg-slate-50 transition inline-flex items-center gap-1.5">
-                        Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <a href="<?= htmlspecialchars(leadsFilterUrl(['page' => $page + 1])) ?>" class="fs-btn fs-btn--secondary fs-btn--sm no-underline">
+                        Next <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
                     </a>
                 <?php else: ?>
-                    <span class="px-3.5 py-1.5 bg-slate-50 border border-slate-100 rounded-lg font-semibold text-slate-300 cursor-not-allowed inline-flex items-center gap-1.5">
-                        Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span class="fs-btn fs-btn--ghost fs-btn--sm cursor-not-allowed opacity-50">
+                        Next <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
                     </span>
                 <?php endif; ?>
             </div>

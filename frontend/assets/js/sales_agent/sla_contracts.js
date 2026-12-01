@@ -75,27 +75,27 @@ document.addEventListener("DOMContentLoaded", function () {
                    <i class="fa-solid fa-file-pdf text-rose-500"></i>
                    <span class="truncate">${escapeHtml(pdfName)}</span>
                </span>`
-            : `<span class="text-slate-400 italic">Not generated</span>`;
+            : `<span class="italic text-[var(--color-text-muted)]">Not generated</span>`;
 
         const actionCell = pdfPath
             ? `<button type="button" data-copy-pdf="${escapeHtml(pdfPath)}" onclick="copySlaPdfPath(this)"
-                       class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold transition">
+                       class="fs-btn fs-btn--secondary fs-btn--sm">
                    <i class="fa-regular fa-copy"></i> Copy Path
                </button>`
             : `<span class="text-slate-300">—</span>`;
 
         return `
             <tr>
-                <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(contractNo)}</td>
-                <td class="py-3 px-4 text-slate-600">${escapeHtml(inquiryId)}</td>
-                <td class="py-3 px-4">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-semibold capitalize ${statusBadgeClass(statusRaw)}">
+                <td class="fs-td font-semibold text-[var(--color-text)]">${escapeHtml(contractNo)}</td>
+                <td class="fs-td">${escapeHtml(inquiryId)}</td>
+                <td class="fs-td">
+                    <span class="fs-badge capitalize ${statusBadgeClass(statusRaw)}">
                         ${escapeHtml(statusRaw)}
                     </span>
                 </td>
-                <td class="py-3 px-4 text-slate-600">${escapeHtml(created)}</td>
-                <td class="py-3 px-4 text-slate-600">${pdfCell}</td>
-                <td class="py-3 px-4 text-center">${actionCell}</td>
+                <td class="fs-td">${escapeHtml(created)}</td>
+                <td class="fs-td">${pdfCell}</td>
+                <td class="fs-td text-center">${actionCell}</td>
             </tr>`;
     }
 
@@ -107,14 +107,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (resultEl) {
             resultEl.textContent = exists ? "Found" : "Not Found";
-            resultEl.className = `text-xl font-extrabold ${exists ? "text-emerald-600" : "text-rose-600"}`;
+            resultEl.className = `fs-kpi__value ${exists ? "text-[var(--status-success-fg)]" : "text-[var(--status-critical-fg)]"}`;
         }
         if (noEl) noEl.textContent = (contract && contract.contract_no) || "—";
         if (statusEl) statusEl.textContent = (contract && contract.status) || "—";
         if (pdfEl) {
             const hasPdf = !!(contract && contract.pdf_path);
             pdfEl.textContent = hasPdf ? "Yes" : "—";
-            pdfEl.className = `text-xl font-extrabold ${hasPdf ? "text-emerald-600" : "text-slate-900"}`;
+            pdfEl.className = `fs-kpi__value ${hasPdf ? "text-[var(--status-success-fg)]" : "text-[var(--color-text)]"}`;
         }
     }
 
@@ -151,12 +151,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function statusBadgeClass(status) {
         switch (String(status).toLowerCase().trim()) {
-            case "active":   return "bg-emerald-100 text-emerald-700 border-emerald-200";
-            case "pending":  return "bg-amber-100 text-amber-700 border-amber-200";
-            case "expired":  return "bg-rose-100 text-rose-700 border-rose-200";
+            case "active":   return "fs-badge--success";
+            case "pending":  return "fs-badge--warning";
+            case "expired":  return "fs-badge--critical";
             case "cancelled":
-            case "canceled": return "bg-slate-100 text-slate-700 border-slate-200";
-            default:         return "bg-blue-100 text-blue-700 border-blue-200";
+            case "canceled": return "fs-badge--neutral";
+            default:         return "fs-badge--info";
         }
     }
 

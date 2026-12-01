@@ -11,15 +11,15 @@ include_once '../../includes/header.php';
 <?php include_once '../../includes/sidebar.php'; ?>
 
 <!-- MAIN CONTENT AREA -->
-<main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-6 lg:p-8">
+<main class="flex-1 overflow-y-auto bg-[var(--color-canvas)] p-6 lg:p-8">
 
     <!-- TOP HEADER & NAVBAR -->
     <?php include_once '../../components/top_header.php'; ?>
 
     <!-- PAGE HEADING -->
     <div class="mb-8">
-        <h1 class="text-2xl font-extrabold text-slate-900">Sales Dashboard & Pipeline</h1>
-        <p class="text-xs text-slate-500 mt-1">Welcome Back, <?php echo htmlspecialchars($_SESSION['first_name'] ?? 'Agent'); ?>! Here are your live performance and inquiries..</p>
+        <h1 class="fs-page-title">Sales dashboard &amp; pipeline</h1>
+        <p class="fs-page-sub">Welcome back, <?php echo htmlspecialchars($_SESSION['first_name'] ?? 'Agent'); ?>. Here is your live pipeline and performance.</p>
     </div>
 
     <!-- INCLUDE KPI CARDS COMPONENT -->

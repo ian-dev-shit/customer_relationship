@@ -156,12 +156,12 @@
 }
 
 .auth-btn--primary {
-    background: #1d2e6a;
+    background: var(--color-accent-600, #1F4FC7);
     color: #ffffff;
 }
 
 .auth-btn--primary:hover {
-    background: #152252;
+    background: var(--color-accent-700, #1A43A9);
 }
 
 .legal-btn {
@@ -169,5 +169,5 @@
     border: none;
     border-radius: 0.75rem;
     font-size: 0.75rem;
-    box-shadow: 0 10px 15px -3px rgba(29, 46, 106, 0.4);
+    box-shadow: 0 10px 15px -3px rgb(31 79 199 / 0.4);
 }

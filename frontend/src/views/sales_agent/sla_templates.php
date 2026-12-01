@@ -13,15 +13,15 @@ include_once '../../includes/header.php';
 <?php include_once '../../includes/sidebar.php'; ?>
 
 <!-- MAIN CONTENT AREA -->
-<main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-6 lg:p-8">
+<main class="flex-1 overflow-y-auto bg-[var(--color-canvas)] p-6 lg:p-8">
 
     <!-- TOP HEADER & NAVBAR -->
     <?php include_once '../../components/top_header.php'; ?>
 
     <!-- PAGE HEADING -->
     <div class="mb-8">
-        <h1 class="text-2xl font-extrabold text-slate-900">SLA Templates</h1>
-        <p class="text-xs text-slate-500 mt-1">Reusable service terms for new contracts. Welcome Back, <?php echo htmlspecialchars($_SESSION['first_name'] ?? 'Agent'); ?>!</p>
+        <h1 class="fs-page-title">SLA templates</h1>
+        <p class="fs-page-sub">Reusable service terms for new contracts. Welcome Back, <?php echo htmlspecialchars($_SESSION['first_name'] ?? 'Agent'); ?>!</p>
     </div>
 
     <?php if (!empty($sla_template_success)): ?>

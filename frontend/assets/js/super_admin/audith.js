@@ -10,7 +10,7 @@
 
         tableBody.innerHTML = `
             <tr>
-                <td colspan="6" class="text-center py-10 text-slate-400">
+                <td colspan="6" class="fs-td py-10 text-center text-[var(--color-text-muted)]">
                     <i class="fa-solid fa-circle-notch fa-spin text-xl mb-2"></i>
                     <p>Loading audit logs...</p>
                 </td>
@@ -28,7 +28,7 @@
             if (logs.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="text-center py-10 text-slate-400">
+                        <td colspan="6" class="fs-td py-10 text-center text-[var(--color-text-muted)]">
                             No logs found for the selected criteria.
                         </td>
                     </tr>`;
@@ -37,30 +37,30 @@
 
             tableBody.innerHTML = logs.map(log => {
                 const badgeColor = {
-                    'super_admin': 'bg-purple-50 text-purple-700 border-purple-200',
-                    'admin': 'bg-blue-50 text-blue-700 border-blue-200',
-                    'sales_agent': 'bg-amber-50 text-amber-700 border-amber-200',
-                    'customer': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    'super_admin': 'fs-badge--neutral',
+                    'admin': 'fs-badge--info',
+                    'sales_agent': 'fs-badge--neutral',
+                    'customer': 'fs-badge--neutral'
                 }[log.user_role] || 'bg-slate-50 text-slate-700 border-slate-200';
 
                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="p-4 text-slate-500 font-mono text-[11px]">${formatDate(log.created_at)}</td>
-                        <td class="p-4 font-semibold text-slate-800">${escapeHtml(log.user_email)}</td>
-                        <td class="p-4">
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border ${badgeColor}">
+                    <tr>
+                        <td class="fs-td font-mono text-[11px]">${formatDate(log.created_at)}</td>
+                        <td class="fs-td font-semibold text-[var(--color-text)]">${escapeHtml(log.user_email)}</td>
+                        <td class="fs-td">
+                            <span class="fs-badge capitalize ${badgeColor}">
                                 ${log.user_role}
                             </span>
                         </td>
-                        <td class="p-4 font-bold text-slate-700">${escapeHtml(log.action)}</td>
-                        <td class="p-4 text-slate-500">${escapeHtml(log.module)}</td>
-                        <td class="p-4 text-slate-600 max-w-xs truncate">${escapeHtml(log.details || '-')}</td>
+                        <td class="fs-td font-semibold text-[var(--color-text)]">${escapeHtml(log.action)}</td>
+                        <td class="fs-td">${escapeHtml(log.module)}</td>
+                        <td class="fs-td max-w-xs truncate">${escapeHtml(log.details || '-')}</td>
                     </tr>
                 `;
             }).join('');
 
         } catch (err) {
-            tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-red-500">${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="fs-td py-8 text-center text-[var(--status-critical-fg)]">${err.message}</td></tr>`;
         }
     }
 

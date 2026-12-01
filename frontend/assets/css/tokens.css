@@ -1,0 +1,262 @@
+/* ==========================================================================
+   FREIGHT CRM — DESIGN TOKENS & SEMANTIC COMPONENTS
+   --------------------------------------------------------------------------
+   Loaded before style.css on every page.
+
+   Format: HEX is canonical, HSL is the programmatic shade reference.
+   Balance: 60% neutral surfaces · 30% brand chrome · 10% action accent.
+   Status colour is reserved for exceptions (badges + alert rows) only.
+
+   Dark mode is expressed by re-declaring the same variables under html.dark,
+   so semantic components keep their meaning instead of being flattened to
+   graphite by utility overrides.
+   ========================================================================== */
+
+:root {
+  /* ---------- 60% · NEUTRAL SURFACES ---------- */
+  --color-canvas:          #F4F6FA;  /* hsl(220 37% 97%)  page background        */
+  --color-surface:         #FFFFFF;  /* hsl(0 0% 100%)    cards, tables, modals  */
+  --color-surface-sunken:  #EDF1F7;  /* hsl(216 38% 95%)  table head, wells      */
+  --color-surface-hover:   #F8FAFD;  /* hsl(216 56% 98%)  row hover              */
+  --color-border:          #E2E7EF;  /* hsl(217 29% 91%)  default divider        */
+  --color-border-strong:   #CBD4E3;  /* hsl(217 30% 84%)  inputs, strong edges   */
+
+  /* ---------- TEXT ---------- */
+  --color-text:            #0F172A;  /* hsl(222 47% 11%)  16.50:1 on canvas      */
+  --color-text-secondary:  #475569;  /* hsl(215 19% 35%)   7.00:1 on canvas      */
+  --color-text-muted:      #5B6B82;  /* hsl(215 18% 43%)   5.02:1 on canvas  AA  */
+  --color-text-inverse:    #FFFFFF;
+  --color-text-on-brand:   #E7ECF7;  /* hsl(220 43% 94%)   sidebar body text     */
+
+  /* ---------- 30% · BRAND / NAVIGATION ---------- */
+  --color-brand-900:       #0B1530;  /* hsl(224 63% 12%)  sidebar, top bar       */
+  --color-brand-800:       #122048;  /* hsl(224 60% 18%)  sidebar hover          */
+  --color-brand-700:       #16295C;  /* hsl(224 61% 22%)  modal headers          */
+  --color-brand-600:       #1B2F6B;  /* hsl(225 60% 26%)  primary nav, focus     */
+  --color-brand-500:       #26407F;  /* hsl(222 54% 32%)  borders on brand       */
+  --color-brand-400:       #3B5A9E;  /* hsl(221 46% 43%)  brand text on white    */
+
+  /* ---------- 10% · ACTION ACCENT ---------- */
+  --color-accent-700:      #1A43A9;  /* hsl(223 73% 38%)  pressed                */
+  --color-accent-600:      #1F4FC7;  /* hsl(223 73% 45%)  CTA bg, 7.00:1 w/white */
+  --color-accent-500:      #2557D6;  /* hsl(223 71% 49%)  links, 6.15:1 on white */
+  --color-accent-300:      #9CC0FF;  /* hsl(219 100% 81%)  on-brand text         */
+  --color-accent-050:      #EAF1FE;  /* hsl(219 91% 96%)  selected/active tint   */
+
+  /* ---------- SEMANTIC STATUS (functional, not decorative) ---------- */
+  --status-success-fg:     #0F6B45;  /* hsl(155 75% 24%)  5.86:1 on tint         */
+  --status-success-bg:     #E7F6EE;  /* hsl(148 45% 94%)                         */
+  --status-success-border: #BFE8D2;  /* hsl(148 47% 83%)                         */
+
+  --status-info-fg:        #14509E;  /* hsl(214 78% 35%)  6.91:1 on tint         */
+  --status-info-bg:        #E8F1FE;  /* hsl(215 92% 95%)                         */
+  --status-info-border:    #C6DCFB;  /* hsl(215 87% 88%)                         */
+
+  --status-warning-fg:     #8A5A05;  /* hsl(38 93% 28%)   5.43:1 on tint         */
+  --status-warning-bg:     #FEF4E2;  /* hsl(39 93% 94%)                          */
+  --status-warning-border: #F6DDA8;  /* hsl(41 81% 81%)                          */
+
+  --status-critical-fg:    #9B1C1C;  /* hsl(0 69% 36%)    7.14:1 on tint         */
+  --status-critical-bg:    #FDECEC;  /* hsl(0 81% 96%)                           */
+  --status-critical-border:#F6C9C9;  /* hsl(0 71% 88%)                           */
+
+  --status-neutral-fg:     #475569;  /* hsl(215 19% 35%)  6.87:1 on tint         */
+  --status-neutral-bg:     #F1F4F9;  /* hsl(217 40% 96%)                         */
+  --status-neutral-border: #DDE3EC;  /* hsl(216 28% 90%)                         */
+
+  /* ---------- ELEVATION / FOCUS / SHAPE ---------- */
+  --shadow-card:  0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-modal: 0 20px 40px -12px rgb(15 23 42 / 0.25);
+  --focus-ring:   0 0 0 3px rgb(31 79 199 / 0.28);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+/* ---------- DARK (graphite) — same semantic language ---------- */
+html.dark {
+  --color-canvas:         #0C0D0F;  /* hsl(220 11% 5%)                          */
+  --color-surface:        #17181B;  /* hsl(225 8% 10%)                          */
+  --color-surface-sunken: #1F2125;  /* hsl(220 9% 13%)                          */
+  --color-surface-hover:  #23262B;  /* hsl(220 8% 15%)                          */
+  --color-border:         #2B2E34;  /* hsl(220 9% 19%)                          */
+  --color-border-strong:  #3A3E45;  /* hsl(220 7% 25%)                          */
+
+  --color-text:           #E7E8EA;  /* 15.86:1 on canvas                        */
+  --color-text-secondary: #A2A6AD;  /*  7.96:1 on canvas                        */
+  --color-text-muted:     #8A9099;  /*  6.05:1 on canvas  AA                    */
+  --color-text-on-brand:  #E7ECF7;
+
+  --color-brand-900:      #0A0F1C;
+  --color-brand-800:      #111A2E;
+  --color-brand-700:      #16203A;
+  --color-brand-600:      #1C2A4A;
+  --color-brand-500:      #2A3C63;
+  --color-brand-400:      #8FA6D6;
+
+  --color-accent-700:     #264FB8;
+  --color-accent-600:     #2F5FD8;  /* CTA on dark surface, 5.6:1 w/white   */
+  --color-accent-500:     #7BA6FF;  /* links on dark surface                */
+  --color-accent-300:     #9CC0FF;
+  --color-accent-050:     #1B2740;
+
+  --status-success-fg:     #6EE7B7;  --status-success-bg: #10241C;  --status-success-border:#1C4A38;
+  --status-info-fg:        #7CB4FF;  --status-info-bg:    #101C2E;  --status-info-border:   #1D3556;
+  --status-warning-fg:     #FBBF24;  --status-warning-bg: #2A2110;  --status-warning-border:#4A3A12;
+  --status-critical-fg:    #F87171;  --status-critical-bg:#2A1414;  --status-critical-border:#4E2020;
+  --status-neutral-fg:     #A2A6AD;  --status-neutral-bg: #1F2125;  --status-neutral-border:#2B2E34;
+
+  --shadow-card:  0 1px 3px 0 rgb(0 0 0 / 0.5);
+  --shadow-modal: 0 20px 40px -12px rgb(0 0 0 / 0.7);
+  --focus-ring:   0 0 0 3px rgb(91 141 239 / 0.35);
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+/* ---------- Page / surface ---------- */
+.fs-page        { background: var(--color-canvas); color: var(--color-text-secondary); }
+.fs-card        { background: var(--color-surface); border: 1px solid var(--color-border);
+                  border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.fs-card__head  { padding: 1.25rem; border-bottom: 1px solid var(--color-border); }
+
+.fs-page-title  { font-size: 1.5rem; line-height: 1.2; font-weight: 700;
+                  letter-spacing: -0.015em; color: var(--color-text); }
+.fs-page-sub    { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--color-text-muted); }
+
+/* ---------- Numeric data (rates, tracking IDs, counts) ---------- */
+.fs-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+          white-space: nowrap; }
+
+/* ---------- Buttons ---------- */
+.fs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.25rem; padding: 0.5rem 0.875rem;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  font-size: 0.8125rem; font-weight: 600; line-height: 1;
+  white-space: nowrap; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.fs-btn:focus-visible, .fs-icon-btn:focus-visible {
+  outline: none; box-shadow: var(--focus-ring);
+}
+.fs-btn--primary            { background: var(--color-accent-600); color: #fff; }
+.fs-btn--primary:hover      { background: var(--color-accent-700); }
+.fs-btn--secondary          { background: var(--color-surface); color: var(--color-text);
+                              border-color: var(--color-border); }
+.fs-btn--secondary:hover    { background: var(--color-surface-hover); border-color: var(--color-border-strong); }
+.fs-btn--ghost              { background: transparent; color: var(--color-text-secondary); }
+.fs-btn--ghost:hover        { background: var(--color-surface-sunken); color: var(--color-text); }
+.fs-btn--danger             { background: var(--status-critical-fg); color: #fff; }
+.fs-btn--danger:hover       { filter: brightness(0.92); }
+.fs-btn--sm                 { min-height: 2rem; padding: 0.375rem 0.75rem; font-size: 0.75rem; }
+
+.fs-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: var(--radius-md);
+  background: transparent; color: var(--color-text-secondary);
+  border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease;
+}
+.fs-icon-btn:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+
+/* ---------- Form controls ---------- */
+.fs-label {
+  display: block; margin-bottom: 0.375rem;
+  font-size: 0.75rem; font-weight: 600; color: var(--color-text-secondary);
+}
+.fs-input, .fs-select, .fs-textarea {
+  width: 100%; min-height: 2.5rem; padding: 0.5rem 0.75rem;
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+  font-size: 0.8125rem; line-height: 1.4; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.fs-textarea { min-height: 5rem; resize: vertical; }
+.fs-input::placeholder, .fs-textarea::placeholder { color: var(--color-text-muted); }
+.fs-input:focus, .fs-select:focus, .fs-textarea:focus {
+  outline: none; border-color: var(--color-accent-600); box-shadow: var(--focus-ring);
+}
+
+/* ---------- Status badges — single source of truth ---------- */
+.fs-badge {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);
+  font-size: 0.75rem; font-weight: 600; line-height: 1.1;
+  border: 1px solid transparent; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fs-badge::before {                 /* redundant, non-colour cue */
+  content: ""; width: 0.375rem; height: 0.375rem;
+  border-radius: 999px; background: currentColor; flex-shrink: 0;
+}
+.fs-badge--plain::before { display: none; }
+.fs-badge--success  { background: var(--status-success-bg);  color: var(--status-success-fg);  border-color: var(--status-success-border); }
+.fs-badge--info     { background: var(--status-info-bg);     color: var(--status-info-fg);     border-color: var(--status-info-border); }
+.fs-badge--warning  { background: var(--status-warning-bg);  color: var(--status-warning-fg);  border-color: var(--status-warning-border); }
+.fs-badge--critical { background: var(--status-critical-bg); color: var(--status-critical-fg); border-color: var(--status-critical-border); }
+.fs-badge--neutral  { background: var(--status-neutral-bg);  color: var(--status-neutral-fg);  border-color: var(--status-neutral-border); }
+
+.fs-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-text-muted); }
+.fs-dot--success  { background: var(--status-success-fg); }
+.fs-dot--warning  { background: var(--status-warning-fg); }
+.fs-dot--critical { background: var(--status-critical-fg); }
+
+/* ---------- Tables ---------- */
+.fs-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.fs-thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.625rem 1rem; text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+.fs-thead th.text-right  { text-align: right; }
+.fs-thead th.text-center { text-align: center; }
+.fs-td {
+  padding: 0.75rem 1rem; vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+.fs-table tbody tr { height: 3.5rem; }
+.fs-table tbody tr:hover { background: var(--color-surface-hover); }
+.fs-table tbody tr:last-child .fs-td { border-bottom: 0; }
+
+/* ---------- KPI tiles ---------- */
+.fs-kpi {
+  padding: 1rem 1.25rem; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.fs-kpi__label { display: block; font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); }
+.fs-kpi__value { display: block; margin-top: 0.25rem; font-size: 1.5rem; font-weight: 700;
+  color: var(--color-text); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.fs-kpi__hint  { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--color-text-muted); }
+.fs-kpi--critical { background: var(--status-critical-bg); border-color: var(--status-critical-border); }
+.fs-kpi--critical .fs-kpi__label { color: var(--status-critical-fg); }
+.fs-kpi--critical .fs-kpi__value { color: var(--status-critical-fg); }
+.fs-kpi--critical .fs-kpi__hint  { color: var(--status-critical-fg); }
+
+/* ---------- Sidebar ---------- */
+.fs-nav-active {
+  background: rgb(31 79 199 / 0.22); /* fallback */
+  background: color-mix(in srgb, var(--color-accent-600) 22%, transparent);
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-accent-300) 28%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.fs-nav-idle:hover { background: rgb(255 255 255 / 0.06); color: #fff; }
+
+/* ---------- Mobile: the rail must expand so labels are readable ---------- */
+@media (max-width: 767px) {
+  #sidebar { width: 16rem !important; }
+  #sidebar .group-hover\:opacity-100 { opacity: 1 !important; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fs-btn, .fs-icon-btn, .fs-table tbody tr { transition: none; }
+}

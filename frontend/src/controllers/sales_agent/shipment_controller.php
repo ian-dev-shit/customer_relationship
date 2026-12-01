@@ -197,24 +197,30 @@ $delivery_speed_options    = ['SAME_DAY', 'NEXT_DAY', '3_5_DAYS'];
 $handling_terms_options    = ['DDP', 'NON_DDP', 'ADD', 'ED', 'CI'];
 $declared_currency_options = ['PHP', 'USD', 'EUR'];
 
-// 7. Helper para sa status badge styles (kapareho ng getLeadStatusBadge())
+// 7. Helper para sa status badge styles (semantic tone -> .fs-badge).
 if (!function_exists('getShipmentStatusBadge')) {
     function getShipmentStatusBadge($status)
     {
         switch (strtolower(trim((string) $status))) {
             case 'delivered':
-                return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+                return 'fs-badge--success';
             case 'in_transit':
             case 'in transit':
-                return 'bg-blue-100 text-blue-700 border-blue-200';
+                return 'fs-badge--info';
             case 'booked':
             case 'pending':
-                return 'bg-amber-100 text-amber-700 border-amber-200';
+            case 'pending_docs':
+            case 'awaiting_carrier':
+                return 'fs-badge--warning';
+            case 'delayed':
+            case 'customs_hold':
+            case 'overdue':
+                return 'fs-badge--critical';
             case 'cancelled':
             case 'canceled':
-                return 'bg-rose-100 text-rose-700 border-rose-200';
+                return 'fs-badge--neutral';
             default:
-                return 'bg-slate-100 text-slate-700 border-slate-200';
+                return 'fs-badge--neutral';
         }
     }
 }

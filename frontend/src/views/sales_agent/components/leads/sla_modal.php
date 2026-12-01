@@ -20,7 +20,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
 ?>
 
 <!-- SLA CONTRACT MODAL -->
-<div id="slaModal"
+<div id="slaModal" role="dialog" aria-modal="true" aria-label="SLA contract"
      class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
 
     <!-- Backdrop -->
@@ -32,20 +32,20 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
         <!-- HEADER -->
         <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-100 bg-slate-50/60">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-[var(--color-accent-500)] flex items-center justify-center text-lg">
                     <i class="fa-solid fa-file-contract"></i>
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Service Level Agreement (SLA)</h3>
-                    <p class="text-xs text-slate-400">
-                        <span id="slaInquiryCode" class="font-mono font-semibold text-purple-600">—</span>
+                    <p class="text-xs text-[var(--color-text-muted)]">
+                        <span id="slaInquiryCode" class="font-mono font-semibold text-[var(--color-text-muted)]">—</span>
                         <span class="mx-1">•</span>
                         <span id="slaInquiryCompany">—</span>
                     </p>
                 </div>
             </div>
             <button type="button" onclick="closeSlaModal()"
-                    class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center transition-colors">
+                    class="w-8 h-8 rounded-full bg-white border border-slate-200 text-[var(--color-text-muted)] hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -55,7 +55,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
 
             <!-- 1. LOADING STATE -->
             <div id="slaLoadingState" class="p-12 text-center">
-                <div class="w-10 h-10 rounded-full border-2 border-indigo-100 border-t-indigo-600 animate-spin mx-auto mb-3"></div>
+                <div class="w-10 h-10 rounded-full border-2 border-[var(--color-border)] border-t-[var(--color-accent-600)] animate-spin mx-auto mb-3"></div>
                 <p class="text-xs font-semibold text-slate-500">Checking existing SLA contract...</p>
             </div>
 
@@ -67,7 +67,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
                 <h4 class="text-sm font-bold text-slate-800">Hindi ma-check ang SLA contract</h4>
                 <p id="slaErrorText" class="text-xs text-slate-500 mt-1 max-w-md mx-auto"></p>
                 <button type="button" onclick="retrySlaCheck()"
-                        class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition active:scale-95">
+                        class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white rounded-xl text-xs font-bold transition active:scale-95">
                     <i class="fa-solid fa-rotate-right text-[11px]"></i> Retry
                 </button>
             </div>
@@ -84,26 +84,26 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Contract No</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Contract No</span>
                         <span id="slaExistingContractNo" class="font-mono font-bold text-slate-800">—</span>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Status</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Status</span>
                         <span id="slaExistingStatus" class="font-bold text-slate-800 capitalize">—</span>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Created</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Created</span>
                         <span id="slaExistingCreated" class="font-bold text-slate-800">—</span>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">PDF</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">PDF</span>
                         <span id="slaExistingPdf" class="font-bold text-slate-800 break-all">—</span>
                     </div>
                 </div>
 
                 <div class="flex justify-end pt-2">
                     <button type="button" onclick="closeSlaModal()"
-                            class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition active:scale-95">
+                            class="px-5 py-2.5 rounded-xl bg-[var(--color-accent-600)] text-white text-xs font-bold hover:bg-slate-800 transition active:scale-95">
                         Close
                     </button>
                 </div>
@@ -142,7 +142,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
                         </div>
                         <div class="flex items-center gap-2 pt-5">
                             <input type="checkbox" name="auto_renew" id="slaAutoRenew" value="1" checked
-                                   class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                   class="w-4 h-4 rounded border-slate-300 text-[var(--color-accent-500)] focus:ring-indigo-500">
                             <label for="slaAutoRenew" class="text-xs font-semibold text-slate-600">Auto-renew contract</label>
                         </div>
                         <div class="sm:col-span-2">
@@ -257,7 +257,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
                         Cancel
                     </button>
                     <button type="submit" id="slaSubmitBtn"
-                            class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition active:scale-95 inline-flex items-center gap-2">
+                            class="px-5 py-2.5 rounded-xl bg-[var(--color-accent-600)] text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition active:scale-95 inline-flex items-center gap-2">
                         <i class="fa-solid fa-file-contract"></i>
                         <span>Create SLA Contract</span>
                     </button>

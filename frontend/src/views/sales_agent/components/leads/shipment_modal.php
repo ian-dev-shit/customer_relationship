@@ -60,7 +60,7 @@ $show = function ($value) {
     $value = is_scalar($value) ? trim((string) $value) : '';
     return $value !== ''
         ? htmlspecialchars($value)
-        : '<span class="text-slate-400 italic">None</span>';
+        : '<span class="text-[var(--color-text-muted)] italic">None</span>';
 };
 
 $input_class = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all';
@@ -68,7 +68,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
 ?>
 
 <!-- SHIPMENT / WAYBILL MODAL -->
-<div id="shipmentModal"
+<div id="shipmentModal" role="dialog" aria-modal="true" aria-label="Convert inquiry to shipment"
      data-auto-open="<?= $auto_open ? '1' : '0' ?>"
      class="fixed inset-0 z-50 hidden items-center justify-center p-4">
 
@@ -81,20 +81,20 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
         <!-- HEADER -->
         <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-100 bg-slate-50/60">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-[var(--color-accent-500)] flex items-center justify-center text-lg">
                     <i class="fa-solid fa-truck-fast"></i>
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Convert Closed-Won Inquiry → Shipment</h3>
-                    <p class="text-xs text-slate-400">
-                        <span id="shipmentInquiryCode" class="font-mono font-semibold text-purple-600"><?= $show($lead_code) ?></span>
+                    <p class="text-xs text-[var(--color-text-muted)]">
+                        <span id="shipmentInquiryCode" class="font-mono font-semibold text-[var(--color-text-muted)]"><?= $show($lead_code) ?></span>
                         <span class="mx-1">•</span>
                         <span id="shipmentInquiryCompany"><?= $show($lead_company) ?></span>
                     </p>
                 </div>
             </div>
             <button type="button" onclick="closeShipmentModal()"
-                    class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-400 hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center transition-colors">
+                    class="w-8 h-8 rounded-full bg-white border border-slate-200 text-[var(--color-text-muted)] hover:text-slate-600 hover:bg-slate-50 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -120,34 +120,34 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
 
             <!-- SHIPPER SUMMARY (read-only, galing sa inquiry) -->
             <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">Shipper / Inquiry Summary</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-3">Shipper / Inquiry Summary</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Company</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Company</span>
                         <span class="font-semibold text-slate-800"><?= $show($lead_company) ?></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Contact Person</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Contact Person</span>
                         <span class="font-semibold text-slate-800"><?= $show($lead_contact) ?></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Email</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Email</span>
                         <span class="font-semibold text-slate-800 break-all"><?= $show($lead_email) ?></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Phone</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Phone</span>
                         <span class="font-semibold text-slate-800"><?= $show($lead_phone) ?></span>
                     </div>
                     <div class="sm:col-span-2">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Pickup Address</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Pickup Address</span>
                         <span class="font-semibold text-slate-800"><?= $show($lead_pickup_address) ?></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Pickup Date &amp; Time</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Pickup Date &amp; Time</span>
                         <span class="font-semibold text-slate-800"><?= $show($pickup_label) ?></span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Cargo Details</span>
+                        <span class="block text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">Cargo Details</span>
                         <span class="font-semibold text-slate-800"><?= $show($lead_cargo) ?></span>
                     </div>
                 </div>
@@ -330,7 +330,7 @@ $label_class = 'block text-[11px] font-bold text-slate-600 mb-1';
                     Cancel
                 </button>
                 <button type="submit" id="shipmentSubmitBtn"
-                        class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition active:scale-95 inline-flex items-center gap-2">
+                        class="px-5 py-2.5 rounded-xl bg-[var(--color-accent-600)] text-white text-xs font-bold shadow-sm hover:bg-indigo-700 transition active:scale-95 inline-flex items-center gap-2">
                     <i class="fa-solid fa-truck-fast"></i>
                     <span>Create Shipment</span>
                 </button>

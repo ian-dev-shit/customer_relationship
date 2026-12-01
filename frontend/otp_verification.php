@@ -43,7 +43,7 @@ require_once 'src/controllers/auth/otp_controller.php';
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white font-semibold text-xs py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-check-circle"></i> Verify Code
                     </button>
                 </form>

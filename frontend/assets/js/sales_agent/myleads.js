@@ -61,6 +61,50 @@ function updateValueChip(amount) {
   }
 }
 
+// ---- Drawer header badges -------------------------------------------------
+const STATUS_META = {
+  new_inquiry: { label: 'New inquiry', tone: 'fs-badge--info' },
+  qualifying:  { label: 'Qualifying',  tone: 'fs-badge--neutral' },
+  quote_sent:  { label: 'Quote sent',  tone: 'fs-badge--info' },
+  negotiation: { label: 'Negotiation', tone: 'fs-badge--neutral' },
+  closed_won:  { label: 'Closed won',  tone: 'fs-badge--success' },
+  closed_lost: { label: 'Closed lost', tone: 'fs-badge--neutral' }
+};
+
+function syncStatusBadge(status) {
+  const badge = document.getElementById('modalStatusBadge');
+  if (!badge) return;
+  const meta = STATUS_META[normalizeStatus(status)] || { label: 'Unknown', tone: 'fs-badge--neutral' };
+  badge.className = 'fs-badge ' + meta.tone;
+  badge.innerText = meta.label;
+}
+
+function syncSlaBadge(createdAt) {
+  const badge = document.getElementById('modalSlaBadge');
+  if (!badge) return;
+
+  if (!createdAt) {
+    badge.className = 'fs-badge fs-badge--neutral';
+    badge.innerText = 'No date';
+    return;
+  }
+
+  const days = Math.floor((Date.now() - new Date(createdAt).getTime()) / 86400000);
+  if (!Number.isFinite(days) || days < 0) {
+    badge.className = 'fs-badge fs-badge--neutral';
+    badge.innerText = 'No date';
+  } else if (days <= 1) {
+    badge.className = 'fs-badge fs-badge--success';
+    badge.innerText = 'Fresh';
+  } else if (days <= 3) {
+    badge.className = 'fs-badge fs-badge--warning';
+    badge.innerText = days + 'd';
+  } else {
+    badge.className = 'fs-badge fs-badge--critical';
+    badge.innerText = days + 'd overdue';
+  }
+}
+
 function syncStepper() {
   const select = document.getElementById('modalStatusSelect');
   if (!select) return;
@@ -80,6 +124,8 @@ function syncStepper() {
       el.classList.add('is-done');
     }
   });
+
+  syncStatusBadge(current);
 }
 
 function togglePickupFields(status) {
@@ -217,6 +263,7 @@ function openViewModal(lead) {
   restrictStatusDropdown(currentStatus);
   togglePickupFields(currentStatus);
   syncStepper();
+  syncSlaBadge(lead.created_at);
 
   // 8. Display Modal
   const modal = document.getElementById('viewModal');

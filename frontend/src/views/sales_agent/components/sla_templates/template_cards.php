@@ -8,36 +8,21 @@ $sla_templates = $sla_templates ?? [];
 if (!function_exists('getSlaTemplateModeStyle')) {
     function getSlaTemplateModeStyle($mode)
     {
-        switch (strtolower(trim((string) $mode))) {
-            case 'land':
-                return [
-                    'icon' => 'fa-truck-fast',
-                    'chip' => 'bg-indigo-50 text-indigo-600',
-                    'pill' => 'bg-indigo-100 text-indigo-700 border-indigo-200',
-                    'bar'  => 'from-indigo-500 to-indigo-400',
-                ];
-            case 'sea':
-                return [
-                    'icon' => 'fa-ship',
-                    'chip' => 'bg-blue-50 text-blue-600',
-                    'pill' => 'bg-blue-100 text-blue-700 border-blue-200',
-                    'bar'  => 'from-blue-500 to-cyan-400',
-                ];
-            case 'air':
-                return [
-                    'icon' => 'fa-plane',
-                    'chip' => 'bg-purple-50 text-purple-600',
-                    'pill' => 'bg-purple-100 text-purple-700 border-purple-200',
-                    'bar'  => 'from-purple-500 to-fuchsia-400',
-                ];
-            default:
-                return [
-                    'icon' => 'fa-file-shield',
-                    'chip' => 'bg-slate-50 text-slate-600',
-                    'pill' => 'bg-slate-100 text-slate-600 border-slate-200',
-                    'bar'  => 'from-slate-400 to-slate-300',
-                ];
-        }
+        // Mode is identified by its icon, not by a competing hue. Keeping the
+        // chip neutral means status/exception colour stays unambiguous.
+        $icons = [
+            'land' => 'fa-truck-fast',
+            'sea'  => 'fa-ship',
+            'air'  => 'fa-plane',
+        ];
+        $key = strtolower(trim((string) $mode));
+
+        return [
+            'icon' => $icons[$key] ?? 'fa-file-shield',
+            'chip' => 'bg-slate-100 text-slate-600',
+            'pill' => 'fs-badge--neutral',
+            'bar'  => 'from-slate-400 to-slate-300',
+        ];
     }
 }
 
@@ -83,8 +68,8 @@ if (!function_exists('slaTemplateNumber')) {
 
 <?php if (empty($sla_templates)): ?>
     <!-- EMPTY STATE -->
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-10 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+    <div class="fs-card p-10 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center mx-auto mb-3">
             <i class="fa-solid fa-file-shield text-lg"></i>
         </div>
         <h4 class="text-sm font-bold text-slate-800">Walang SLA Template na nahanap</h4>
@@ -102,7 +87,7 @@ if (!function_exists('slaTemplateNumber')) {
             // Mode design tokens (muted kapag inactive)
             $style = getSlaTemplateModeStyle($mode);
             if (!$active) {
-                $style['chip'] = 'bg-slate-100 text-slate-400';
+                $style['chip'] = 'bg-slate-100 text-[var(--color-text-muted)]';
                 $style['pill'] = 'bg-slate-100 text-slate-500 border-slate-200';
                 $style['bar']  = 'from-slate-300 to-slate-200';
             }
@@ -124,7 +109,7 @@ if (!function_exists('slaTemplateNumber')) {
             ];
             ?>
             <!-- TEMPLATE CARD -->
-            <div class="group bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden <?php echo $active ? '' : 'opacity-80'; ?> hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+            <div class="group fs-card overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg <?php echo $active ? '' : 'opacity-80'; ?>">
 
                 <!-- TOP ACCENT BAR -->
                 <div class="h-1.5 w-full bg-gradient-to-r <?php echo $style['bar']; ?>"></div>
@@ -140,12 +125,12 @@ if (!function_exists('slaTemplateNumber')) {
                             <h3 class="text-base font-extrabold text-slate-900 leading-snug"><?php echo htmlspecialchars($name); ?></h3>
                             <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                                 <?php if ($mode !== ''): ?>
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-semibold capitalize <?php echo $style['pill']; ?>">
+                                    <span class="fs-badge <?php echo $style['pill']; ?> capitalize">
                                         <?php echo htmlspecialchars($mode); ?>
                                     </span>
                                 <?php endif; ?>
                                 <?php if (!$active): ?>
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-semibold <?php echo getSlaTemplateBadge(false); ?>">
+                                    <span class="fs-badge fs-badge--neutral">
                                         Inactive
                                     </span>
                                 <?php endif; ?>
@@ -169,7 +154,7 @@ if (!function_exists('slaTemplateNumber')) {
                         <?php foreach ($terms as $term): ?>
                             <div class="flex items-center justify-between gap-3 py-2.5 px-1 rounded-lg hover:bg-slate-50/70 transition-colors">
                                 <dt class="flex items-center gap-2 text-xs text-slate-500 min-w-0">
-                                    <i class="fa-solid <?php echo $term['icon']; ?> text-[10px] text-slate-400 w-3 text-center shrink-0"></i>
+                                    <i class="fa-solid <?php echo $term['icon']; ?> text-[10px] text-[var(--color-text-muted)] w-3 text-center shrink-0"></i>
                                     <span class="truncate"><?php echo htmlspecialchars($term['label']); ?></span>
                                 </dt>
                                 <dd class="shrink-0">

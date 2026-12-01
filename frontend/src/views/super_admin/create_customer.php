@@ -11,7 +11,7 @@ include_once '../../includes/header.php';
 <?php include_once '../../includes/sidebar.php'; ?>
 
 <!-- MAIN CONTENT AREA -->
-<main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-6 lg:p-8">
+<main class="flex-1 overflow-y-auto bg-[var(--color-canvas)] p-6 lg:p-8">
 
   <!-- TOP HEADER -->
   <?php include_once '../../components/top_header.php'; ?>
@@ -34,10 +34,10 @@ include_once '../../includes/header.php';
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
 
     <!-- Total Tickets -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+    <div class="fs-kpi">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Tickets</span>
-        <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xs">
+        <div class="w-8 h-8 bg-blue-50 text-[var(--color-accent-500)] rounded-lg flex items-center justify-center text-xs">
           <i class="fa-solid fa-ticket-simple"></i>
         </div>
       </div>
@@ -46,7 +46,7 @@ include_once '../../includes/header.php';
     </div>
 
     <!-- Pending Account -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+    <div class="fs-kpi">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Pending Account</span>
         <div class="w-8 h-8 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-xs">
@@ -58,7 +58,7 @@ include_once '../../includes/header.php';
     </div>
 
     <!-- Accounts Created -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+    <div class="fs-kpi">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Accounts Created</span>
         <div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-xs">
@@ -70,7 +70,7 @@ include_once '../../includes/header.php';
     </div>
 
     <!-- Urgent / Near Pickup -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+    <div class="fs-kpi">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Urgent Pickups</span>
         <div class="w-8 h-8 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center text-xs">
@@ -86,56 +86,56 @@ include_once '../../includes/header.php';
   <!-- FILTER PILLS -->
   <div class="flex items-center gap-2 mb-6">
     <button type="button" data-filter-pill onclick="filterTickets('all', this)"
-      class="px-5 py-2 bg-indigo-600 text-white rounded-full text-xs font-bold shadow-sm shadow-indigo-200">
+      class="fs-btn fs-btn--primary fs-btn--sm">
       All (<?= (int) $total_tickets ?>)
     </button>
     <button type="button" data-filter-pill onclick="filterTickets('for_account', this)"
-      class="px-5 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-full text-xs font-semibold shadow-sm transition-all">
+      class="fs-btn fs-btn--secondary fs-btn--sm">
       Pending Account (<?= (int) $for_account_count ?>)
     </button>
     <button type="button" data-filter-pill onclick="filterTickets('created', this)"
-      class="px-5 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-full text-xs font-semibold shadow-sm transition-all">
+      class="fs-btn fs-btn--secondary fs-btn--sm">
       Created (<?= (int) $created_count ?>)
     </button>
     <button type="button" data-filter-pill onclick="filterTickets('inactive', this)"
-      class="px-5 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-full text-xs font-semibold shadow-sm transition-all">
+      class="fs-btn fs-btn--secondary fs-btn--sm">
       Inactive (<?= (int) $inactive_count ?>)
     </button>
   </div>
 
   <!-- TABLE CONTAINER CARD -->
-  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+  <div class="fs-card overflow-hidden">
 
     <!-- CARD HEADER -->
-    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <div class="fs-card__head flex items-center justify-between">
       <div>
-        <h2 class="text-xl font-black text-slate-900 tracking-tight italic">Customer Tickets</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Tickets waiting for customer portal account creation</p>
+        <h2 class="text-base font-semibold text-[var(--color-text)]">Customer tickets</h2>
+        <p class="text-xs text-[var(--color-text-muted)] mt-0.5">Tickets waiting for customer portal account creation</p>
       </div>
-      <button type="button" onclick="window.location.reload()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 transition-colors">
+      <button type="button" onclick="window.location.reload()" class="text-xs font-bold text-[var(--color-accent-500)] hover:text-indigo-800 flex items-center gap-1.5 transition-colors">
         <i class="fa-solid fa-rotate-right"></i> Refresh List
       </button>
     </div>
 
     <!-- DATA TABLE -->
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
+      <table class="fs-table">
         <!-- TABLE HEADER -->
-        <thead>
-          <tr class="border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
-            <th class="py-4 px-6">Company / Lead</th>
-            <th class="py-4 px-6">Contact Email</th>
-            <th class="py-4 px-6">Pickup Countdown</th>
-            <th class="py-4 px-6">Status</th>
-            <th class="py-4 px-6 text-center">Action</th>
+        <thead class="fs-thead">
+          <tr>
+            <th>Company / Lead</th>
+            <th>Contact Email</th>
+            <th>Pickup Countdown</th>
+            <th>Status</th>
+            <th class="text-center">Action</th>
           </tr>
         </thead>
 
         <!-- TABLE BODY -->
-        <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+        <tbody class="text-sm">
           <?php if (empty($tickets)): ?>
             <tr>
-              <td colspan="5" class="py-12 text-center text-slate-400">
+              <td colspan="5" class="fs-td py-12 text-center text-[var(--color-text-muted)]">
                 <i class="fa-solid fa-circle-check text-2xl mb-2 text-emerald-500 block"></i>
                 No customer tickets found.
               </td>
@@ -158,42 +158,42 @@ include_once '../../includes/header.php';
               <tr class="hover:bg-slate-50/80 transition-colors" data-ticket-row data-status="<?= htmlspecialchars($status) ?>">
 
                 <!-- COMPANY / LEAD -->
-                <td class="py-4 px-6">
+                <td class="fs-td">
                   <div class="flex items-center gap-2.5">
                     <span class="w-2 h-2 rounded-full <?= $isUrgent ? 'bg-rose-500 animate-pulse' : 'bg-emerald-500' ?> shrink-0"></span>
                     <div>
                       <div class="font-bold text-slate-900"><?= htmlspecialchars($companyName) ?></div>
-                      <div class="text-[11px] text-slate-400">Contact: <?= htmlspecialchars($contactPerson) ?></div>
+                      <div class="text-[11px] text-[var(--color-text-muted)]">Contact: <?= htmlspecialchars($contactPerson) ?></div>
                     </div>
                   </div>
                 </td>
 
                 <!-- EMAIL -->
-                <td class="py-4 px-6 font-medium text-slate-600">
+                <td class="fs-td font-medium">
                   <?= htmlspecialchars($email) ?>
                 </td>
 
                 <!-- PICKUP COUNTDOWN -->
-                <td class="py-4 px-6">
+                <td class="fs-td">
                   <?php if (!empty($pickupISO)): ?>
                     <span class="pickup-timer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold transition-all shadow-sm bg-slate-100 text-slate-600 border border-slate-200"
                           data-pickup="<?= htmlspecialchars($pickupISO) ?>">
                       <i class="fa-solid fa-spinner fa-spin text-[9px]"></i> Loading...
                     </span>
                   <?php else: ?>
-                    <span class="text-slate-400">N/A</span>
+                    <span class="text-[var(--color-text-muted)]">N/A</span>
                   <?php endif; ?>
                 </td>
 
                 <!-- STATUS BADGE -->
-                <td class="py-4 px-6">
-                  <span class="px-3 py-1 border <?= getTicketStatusBadge($status) ?> font-semibold text-[10px] rounded-full inline-flex items-center gap-1 shrink-0">
+                <td class="fs-td">
+                  <span class="fs-badge <?= getTicketStatusBadge($status) ?>">
                     <?= htmlspecialchars(ucwords(str_replace('_', ' ', $status ?: 'unknown'))) ?>
                   </span>
                 </td>
 
                 <!-- ACTION -->
-                <td class="py-4 px-6">
+                <td class="fs-td">
                   <div class="flex items-center justify-center gap-2">
 
                     <!-- CREATE ACCOUNT (for_account lamang) -->
@@ -205,7 +205,7 @@ include_once '../../includes/header.php';
                           "email" => $email,
                           "company_name" => $companyName
                         ], JSON_HEX_APOS) ?>)'
-                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-all shadow-sm active:scale-95 inline-flex items-center gap-1.5">
+                        class="px-4 py-2 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white font-bold rounded-xl text-xs transition-all shadow-sm active:scale-95 inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-user-plus text-[11px]"></i> Create Account
                       </button>
                     <?php endif; ?>
@@ -246,9 +246,9 @@ include_once '../../includes/header.php';
     <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
       <div>
         <h3 class="text-lg font-black text-slate-900 italic">Create Portal Account</h3>
-        <p class="text-xs text-slate-400">Generate customer login credentials</p>
+        <p class="text-xs text-[var(--color-text-muted)]">Generate customer login credentials</p>
       </div>
-      <button type="button" onclick="closeCreateModal()" class="text-slate-400 hover:text-slate-600 text-sm">
+      <button type="button" onclick="closeCreateModal()" class="text-[var(--color-text-muted)] hover:text-slate-600 text-sm">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -272,9 +272,9 @@ include_once '../../includes/header.php';
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block font-bold text-slate-700">Generated Password</label>
-            <button type="button" onclick="generatePassword()" class="text-[10px] font-bold text-indigo-600 hover:underline">Auto Generate</button>
+            <button type="button" onclick="generatePassword()" class="text-[10px] font-bold text-[var(--color-accent-500)] hover:underline">Auto Generate</button>
           </div>
-          <input type="text" id="modal_password" name="password" required class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-mono text-indigo-600 font-bold focus:outline-none focus:border-indigo-500">
+          <input type="text" id="modal_password" name="password" required class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-mono text-[var(--color-accent-500)] font-bold focus:outline-none focus:border-indigo-500">
         </div>
 
       </div>
@@ -284,7 +284,7 @@ include_once '../../includes/header.php';
         <button type="button" onclick="closeCreateModal()" class="px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 transition-colors">
           Cancel
         </button>
-        <button type="submit" id="submitBtn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-all shadow-md inline-flex items-center gap-2">
+        <button type="submit" id="submitBtn" class="px-5 py-2.5 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white font-bold rounded-xl text-xs transition-all shadow-md inline-flex items-center gap-2">
           <span>Create Account</span>
           <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
@@ -304,10 +304,10 @@ include_once '../../includes/header.php';
     });
 
     document.querySelectorAll('[data-filter-pill]').forEach(pill => {
-      pill.className = 'px-5 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-full text-xs font-semibold shadow-sm transition-all';
+      pill.className = 'fs-btn fs-btn--secondary fs-btn--sm';
     });
 
-    btn.className = 'px-5 py-2 bg-indigo-600 text-white rounded-full text-xs font-bold shadow-sm shadow-indigo-200';
+    btn.className = 'px-5 py-2 bg-[var(--color-accent-600)] text-white rounded-full text-xs font-bold shadow-sm shadow-indigo-200';
   }
 </script>
 

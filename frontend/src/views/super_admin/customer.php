@@ -15,6 +15,22 @@ if (!is_array($customers_list)) {
     $customers_list = [];
 }
 
+// Command-palette search lands here with ?search=...
+$search_query = trim((string) ($_GET['search'] ?? ''));
+if ($search_query !== '') {
+    $needle = strtolower($search_query);
+    $customers_list = array_values(array_filter($customers_list, function ($customer) use ($needle) {
+        $haystack = strtolower(implode(' ', [
+            $customer['first_name'] ?? '',
+            $customer['last_name'] ?? '',
+            $customer['full_name'] ?? '',
+            $customer['email'] ?? '',
+            $customer['company_name'] ?? '',
+        ]));
+        return strpos($haystack, $needle) !== false;
+    }));
+}
+
 $total_customers = count($customers_list);
 ?>
 
@@ -22,50 +38,56 @@ $total_customers = count($customers_list);
 <?php include_once '../../includes/sidebar.php'; ?>
 
 <!-- MAIN CONTENT AREA -->
-<main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-6 lg:p-8">
+<main class="flex-1 overflow-y-auto bg-[var(--color-canvas)] p-6 lg:p-8">
 
   <!-- TOP HEADER -->
   <?php include_once '../../components/top_header.php'; ?>
 
   <!-- FILTER PILLS -->
-  <div class="flex items-center gap-2 mb-6">
-    <button class="px-5 py-2 bg-indigo-600 text-white rounded-full text-xs font-bold shadow-sm shadow-indigo-200">
-      All Accounts (<?= $total_customers ?>)
+  <div class="mb-6 flex flex-wrap items-center gap-2">
+    <button class="fs-btn fs-btn--primary fs-btn--sm">
+      All accounts (<?= $total_customers ?>)
     </button>
+    <?php if ($search_query !== ''): ?>
+      <span class="fs-badge fs-badge--neutral fs-badge--plain">Search: “<?= htmlspecialchars($search_query) ?>”</span>
+      <a href="customer.php" class="fs-btn fs-btn--ghost fs-btn--sm no-underline">
+        <i class="fa-solid fa-rotate-left text-[11px]" aria-hidden="true"></i> Clear
+      </a>
+    <?php endif; ?>
   </div>
 
   <!-- TABLE CONTAINER CARD -->
-  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+  <div class="fs-card overflow-hidden">
     
     <!-- CARD HEADER -->
-    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <div class="fs-card__head flex items-center justify-between">
       <div>
-        <h2 class="text-xl font-black text-slate-900 tracking-tight italic">Customer Accounts</h2>
-        <p class="text-xs text-slate-400 mt-0.5">List of created portal accounts for clients</p>
+        <h2 class="text-base font-semibold text-[var(--color-text)]">Customer accounts</h2>
+        <p class="mt-0.5 text-xs text-[var(--color-text-muted)]">List of created portal accounts for clients</p>
       </div>
-      <button type="button" onclick="window.location.reload()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 transition-colors">
+      <button type="button" onclick="window.location.reload()" class="fs-btn fs-btn--ghost fs-btn--sm">
         <i class="fa-solid fa-rotate-right"></i> Refresh List
       </button>
     </div>
 
     <!-- DATA TABLE -->
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
+      <table class="fs-table">
         <!-- TABLE HEADER -->
-        <thead>
-          <tr class="border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
-            <th class="py-4 px-6">Customer / Company</th>
-            <th class="py-4 px-6">Email Address</th>
-            <th class="py-4 px-6">Account Status</th>
-            <th class="py-4 px-6 text-center">Action</th>
+        <thead class="fs-thead">
+          <tr>
+            <th>Customer / Company</th>
+            <th>Email Address</th>
+            <th>Account Status</th>
+            <th class="text-center">Action</th>
           </tr>
         </thead>
 
         <!-- TABLE BODY -->
-        <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+        <tbody class="text-sm">
           <?php if (empty($customers_list)): ?>
             <tr>
-              <td colspan="4" class="py-12 text-center text-slate-400">
+              <td colspan="4" class="py-12 text-center text-[var(--color-text-muted)]">
                 <i class="fa-solid fa-users-slash text-2xl mb-2 text-slate-300 block"></i>
                 No customer accounts created yet.
               </td>
@@ -86,35 +108,35 @@ $total_customers = count($customers_list);
                 $phone     = $user['phone_number'] ?? 'N/A';
                 $createdAt = !empty($user['created_at']) ? date('M d, Y h:i A', strtotime($user['created_at'])) : 'N/A';
               ?>
-              <tr class="hover:bg-slate-50/80 transition-colors">
+              <tr>
                 
                 <!-- CUSTOMER / COMPANY -->
-                <td class="py-4 px-6">
+                <td class="fs-td">
                   <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 font-bold flex items-center justify-center text-xs shrink-0 uppercase">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-accent-050)] text-xs font-bold uppercase text-[var(--color-accent-500)]">
                       <?= !empty($fullName) ? substr($fullName, 0, 1) : 'C' ?>
                     </div>
                     <div>
-                      <div class="font-bold text-slate-900"><?= htmlspecialchars($fullName) ?></div>
-                      <div class="text-[11px] text-slate-400"><?= htmlspecialchars($company) ?></div>
+                      <div class="font-semibold text-[var(--color-text)]"><?= htmlspecialchars($fullName) ?></div>
+                      <div class="text-[11px] text-[var(--color-text-muted)]"><?= htmlspecialchars($company) ?></div>
                     </div>
                   </div>
                 </td>
 
                 <!-- EMAIL -->
-                <td class="py-4 px-6 font-medium text-slate-600">
+                <td class="fs-td font-medium">
                   <?= htmlspecialchars($email) ?>
                 </td>
 
                 <!-- STATUS -->
-                <td class="py-4 px-6">
-                  <span class="px-3 py-1 bg-emerald-100 text-emerald-700 font-semibold text-[10px] rounded-full inline-flex items-center gap-1.5 shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active Portal
+                <td class="fs-td">
+                  <span class="fs-badge fs-badge--success">
+                    Active portal
                   </span>
                 </td>
 
                 <!-- ACTION BUTTON -->
-                <td class="py-4 px-6 text-center">
+                <td class="fs-td text-center">
                   <button 
                     type="button" 
                     onclick='viewCustomerDetails(<?= json_encode([
@@ -125,8 +147,8 @@ $total_customers = count($customers_list);
                       "phone_number" => $phone,
                       "created_at" => $createdAt
                     ]) ?>)'
-                    class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs transition-all active:scale-95 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-eye text-[10px] text-slate-500"></i> View Details
+                    class="fs-btn fs-btn--secondary fs-btn--sm">
+                    <i class="fa-solid fa-eye text-[10px]" aria-hidden="true"></i> View details
                   </button>
                 </td>
 
@@ -148,15 +170,15 @@ $total_customers = count($customers_list);
     <!-- MODAL HEADER -->
     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-bold">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-[var(--color-accent-500)] flex items-center justify-center text-lg font-bold">
           <i class="fa-solid fa-address-card"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-slate-900">Customer Details</h3>
-          <p class="text-xs text-slate-400">Portal Account Information</p>
+          <p class="text-xs text-[var(--color-text-muted)]">Portal Account Information</p>
         </div>
       </div>
-      <button type="button" onclick="closeDetailsModal()" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
+      <button type="button" onclick="closeDetailsModal()" class="w-8 h-8 rounded-full bg-slate-50 text-[var(--color-text-muted)] hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -167,29 +189,29 @@ $total_customers = count($customers_list);
       <!-- FIRST NAME & LAST NAME -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">First Name</label>
+          <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">First Name</label>
           <div id="modal_first_name" class="text-xs font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">--</div>
         </div>
         <div>
-          <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Last Name</label>
+          <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">Last Name</label>
           <div id="modal_last_name" class="text-xs font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">--</div>
         </div>
       </div>
 
       <!-- EMAIL -->
       <div>
-        <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Email Address</label>
+        <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">Email Address</label>
         <div id="modal_email" class="text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-          <i class="fa-regular fa-envelope text-slate-400"></i>
+          <i class="fa-regular fa-envelope text-[var(--color-text-muted)]"></i>
           <span>--</span>
         </div>
       </div>
 
       <!-- COMPANY NAME -->
       <div>
-        <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Company Name</label>
+        <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">Company Name</label>
         <div id="modal_company" class="text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-          <i class="fa-solid fa-building text-slate-400"></i>
+          <i class="fa-solid fa-building text-[var(--color-text-muted)]"></i>
           <span>--</span>
         </div>
       </div>
@@ -197,16 +219,16 @@ $total_customers = count($customers_list);
       <!-- PHONE NUMBER & CREATED AT -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Phone Number</label>
+          <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">Phone Number</label>
           <div id="modal_phone" class="text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-1.5">
-            <i class="fa-solid fa-phone text-slate-400 text-[10px]"></i>
+            <i class="fa-solid fa-phone text-[var(--color-text-muted)] text-[10px]"></i>
             <span>--</span>
           </div>
         </div>
         <div>
-          <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Date Created</label>
+          <label class="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] block mb-1">Date Created</label>
           <div id="modal_created_at" class="text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-1.5">
-            <i class="fa-regular fa-calendar-check text-slate-400 text-[10px]"></i>
+            <i class="fa-regular fa-calendar-check text-[var(--color-text-muted)] text-[10px]"></i>
             <span>--</span>
           </div>
         </div>
@@ -219,7 +241,7 @@ $total_customers = count($customers_list);
       <button 
         type="button" 
         onclick="closeDetailsModal()" 
-        class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-all active:scale-95">
+        class="px-5 py-2.5 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white text-xs font-bold rounded-xl transition-all active:scale-95">
         Close
       </button>
     </div>

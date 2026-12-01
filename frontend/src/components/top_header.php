@@ -5,141 +5,153 @@ $role = $userRole ?? $_SESSION['role'] ?? 'customer';
 $userName = $displayName ?? $_SESSION['user_name'] ?? 'User';
 $userInitials = $initials ?? strtoupper(substr($userName, 0, 2));
 $hasNotifications = isset($new_inquiry) && $new_inquiry > 0;
+
+// Role-scoped lookup + shortcuts for the command palette (Ctrl/Cmd+K).
+if ($role === 'admin') {
+    $searchUrl   = '/src/views/admin/customers.php?search=';
+    $searchScope = 'accounts and tickets';
+    $quickLinks  = [
+        ['label' => 'Dashboard',        'href' => '/src/views/admin/dashboard.php',             'icon' => 'fa-gauge-high',      'hint' => 'Admin overview'],
+        ['label' => 'Customer accounts','href' => '/src/views/admin/customers.php',             'icon' => 'fa-users',           'hint' => 'Accounts and portal access'],
+        ['label' => 'Tickets',          'href' => '/src/views/admin/tickets.php',               'icon' => 'fa-ticket',          'hint' => 'Support and onboarding'],
+        ['label' => 'Analytics',        'href' => '/src/views/admin/descriptive_analytics.php', 'icon' => 'fa-chart-line',      'hint' => 'Performance reports'],
+    ];
+} elseif ($role === 'super_admin') {
+    $searchUrl   = '/src/views/super_admin/customer.php?search=';
+    $searchScope = 'accounts';
+    $quickLinks  = [
+        ['label' => 'Dashboard',       'href' => '/src/views/super_admin/dashboard.php',   'icon' => 'fa-gauge-high',   'hint' => 'System overview'],
+        ['label' => 'Customer accounts','href' => '/src/views/super_admin/customer.php',   'icon' => 'fa-users',        'hint' => 'Accounts and access'],
+        ['label' => 'Restrictions',    'href' => '/src/views/super_admin/restriction.php', 'icon' => 'fa-shield-halved','hint' => 'Access controls'],
+        ['label' => 'Audit logs',      'href' => '/src/views/super_admin/audit_logs.php',  'icon' => 'fa-clipboard-list','hint' => 'Security trail'],
+    ];
+} else {
+    $searchUrl   = '/src/views/sales_agent/my_leads.php?search=';
+    $searchScope = 'leads, quotes and codes';
+    $quickLinks  = [
+        ['label' => 'Sales dashboard', 'href' => '/src/views/sales_agent/dashboard.php',     'icon' => 'fa-gauge-high',      'hint' => 'Pipeline and KPIs'],
+        ['label' => 'My leads',        'href' => '/src/views/sales_agent/my_leads.php',      'icon' => 'fa-address-book',    'hint' => 'Inquiries and follow-ups'],
+        ['label' => 'SLA contracts',   'href' => '/src/views/sales_agent/sla_contracts.php', 'icon' => 'fa-file-contract',   'hint' => 'Contract lookup'],
+        ['label' => 'SLA templates',   'href' => '/src/views/sales_agent/sla_templates.php', 'icon' => 'fa-file-shield',     'hint' => 'Reusable terms'],
+    ];
+}
 ?>
 
 <!-- TOP NAVIGATION HEADER -->
-<header class="w-full bg-white border-b border-slate-200/80 px-6 py-3 mb-6 shadow-md shadow-slate-200/60 relative z-20">
-  <div class="flex items-center justify-between gap-4">
-    
-    <!-- LEFT SECTION: Mobile Toggle, Plain Page Title & Dropdowns -->
-<div class="flex items-center gap-4">
-  <!-- Mobile Sidebar Toggle -->
-  <button 
-    type="button" 
-    onclick="toggleSidebar()" 
-    class="md:hidden text-slate-600 hover:text-slate-900 p-1.5 rounded-lg bg-slate-100 border border-slate-200 transition shrink-0"
-    aria-label="Toggle Sidebar"
-  >
-    <i class="fa-solid fa-bars text-sm"></i>
-  </button>
+<header class="sticky top-0 z-20 mb-6 flex w-full items-center justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 shadow-sm sm:px-6">
+  <div class="flex min-w-0 items-center gap-3">
+    <!-- Mobile Sidebar Toggle -->
+    <button
+      type="button"
+      onclick="toggleSidebar()"
+      class="fs-icon-btn shrink-0 md:hidden"
+      aria-label="Toggle sidebar"
+    >
+      <i class="fa-solid fa-bars text-sm" aria-hidden="true"></i>
+    </button>
 
-  <!-- Plain Text Title -->
-  <span class="text-sm font-bold text-slate-800 whitespace-nowrap">
-    <?= htmlspecialchars($pageTitle) ?>
-  </span>
-
-</div>
-
-    <!-- RIGHT SECTION: Search, Action, Clock & Profile Pill -->
-    <div class="flex items-center gap-3 shrink-0">
-      
-      <!-- EXPANDABLE SEARCH BAR -->
-      <div class="relative flex items-center">
-        <input 
-          type="text" 
-          placeholder="Search..." 
-          class="w-10 focus:w-48 sm:focus:w-64 transition-all duration-300 ease-in-out bg-slate-50 hover:bg-slate-100 focus:bg-white text-xs text-slate-800 placeholder-slate-400 pl-8 pr-3 py-1.5 rounded-full border border-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 cursor-pointer focus:cursor-text shadow-xs"
-        />
-        <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3 pointer-events-none"></i>
-      </div>
-
-      <!-- Action Button -->
-      <?php if ($role === 'sales_agent'): ?>
-        <button type="button" onclick="openLeadModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition shadow-sm hover:shadow-indigo-200 flex items-center gap-1.5 active:scale-95 whitespace-nowrap">
-          <i class="fa-solid fa-plus text-[10px]"></i>
-          <span class="hidden sm:inline">New Leads</span>
-        </button>
-      <?php elseif ($role === 'admin'): ?>
-        <a href="tickets.php?action=new" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95 whitespace-nowrap">
-          <i class="fa-solid fa-plus text-[10px]"></i>
-          <span class="hidden sm:inline">Create Ticket</span>
-        </a>
-      <?php elseif ($role === 'customer'): ?>
-        <a href="shipments.php?action=new" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition shadow-sm hover:shadow-blue-200 flex items-center gap-1.5 active:scale-95 whitespace-nowrap">
-          <i class="fa-solid fa-box-archive text-[10px]"></i>
-          <span class="hidden sm:inline">New Booking</span>
-        </a>
-      <?php endif; ?>
-
-      <!-- Theme Toggle -->
-      <button
-        type="button"
-        data-theme-toggle
-        onclick="window.FMSTheme && window.FMSTheme.toggle()"
-        class="p-1.5 text-slate-500 hover:text-slate-800 transition shrink-0 rounded-lg hover:bg-slate-100"
-        title="Toggle dark mode"
-        aria-label="Toggle dark mode"
-        aria-pressed="false"
-      >
-        <i class="fa-solid fa-moon text-sm"></i>
-      </button>
-
-      <!-- Notification Bell -->
-      <button 
-        type="button" 
-        class="relative p-1.5 text-slate-500 hover:text-slate-800 transition shrink-0 rounded-lg hover:bg-slate-100"
-        title="Notifications"
-      >
-        <i class="fa-regular fa-bell text-sm"></i>
-        <?php if ($hasNotifications): ?>
-          <span class="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white animate-pulse"></span>
-        <?php endif; ?>
-      </button>
-
-      <!-- TIME & PROFILE PILL BADGE -->
-      <div class="flex items-center bg-slate-100 border border-slate-200/80 rounded-full pl-3 pr-1 py-1 gap-2.5 text-xs font-semibold text-slate-700 shadow-xs">
-        <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-600">
-          <i class="fa-regular fa-clock text-[10px] text-slate-400"></i>
-          <span id="headerClock">--:-- --</span>
-        </div>
-
-        <div class="w-6 h-6 rounded-full bg-slate-800 text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-xs">
-          <?= htmlspecialchars($userInitials) ?>
-        </div>
-      </div>
-
+    <div class="min-w-0">
+      <h1 class="truncate text-sm font-semibold text-[var(--color-text)]">
+        <?= htmlspecialchars($pageTitle) ?>
+      </h1>
+      <p class="hidden truncate text-[11px] text-[var(--color-text-muted)] sm:block">
+        <?= htmlspecialchars(ucfirst(str_replace('_', ' ', (string) $role))) ?> workspace
+      </p>
     </div>
+  </div>
 
+  <div class="flex shrink-0 items-center gap-2">
+    <!-- GLOBAL LOOKUP (Ctrl/Cmd+K) -->
+    <button
+      type="button"
+      data-fs-search-trigger
+      data-search-url="<?= htmlspecialchars($searchUrl) ?>"
+      data-search-scope="<?= htmlspecialchars($searchScope) ?>"
+      data-quick-links="<?= htmlspecialchars(json_encode($quickLinks), ENT_QUOTES, 'UTF-8') ?>"
+      class="hidden h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-sunken)] px-3 text-xs text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-strong)] sm:flex sm:w-56 lg:w-72"
+      aria-label="Search <?= htmlspecialchars($searchScope) ?>"
+      aria-haspopup="dialog"
+    >
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="flex-1 truncate text-left">Search <?= htmlspecialchars($searchScope) ?>…</span>
+      <kbd class="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+    </button>
+
+    <!-- Compact lookup trigger for mobile -->
+    <button
+      type="button"
+      data-fs-search-trigger-mobile
+      onclick="document.querySelector('[data-fs-search-trigger]')?.click()"
+      class="fs-icon-btn sm:hidden"
+      aria-label="Search"
+    >
+      <i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i>
+    </button>
+
+    <!-- ROLE-AWARE PRIMARY ACTION -->
+    <?php if ($role === 'sales_agent' || $role === 'sales'): ?>
+      <button type="button"
+              onclick="typeof openLeadModal === 'function' ? openLeadModal() : (window.location.href='/src/views/sales_agent/my_leads.php')"
+              class="fs-btn fs-btn--primary fs-btn--sm">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span class="hidden sm:inline">New inquiry</span>
+      </button>
+    <?php elseif ($role === 'admin'): ?>
+      <a href="/src/views/admin/tickets.php?action=new" class="fs-btn fs-btn--primary fs-btn--sm no-underline">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span class="hidden sm:inline">Create ticket</span>
+      </a>
+    <?php elseif ($role === 'super_admin'): ?>
+      <a href="/src/views/super_admin/create_customer.php" class="fs-btn fs-btn--primary fs-btn--sm no-underline">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span class="hidden sm:inline">New account</span>
+      </a>
+    <?php else: ?>
+      <a href="/src/views/sales_agent/my_leads.php" class="fs-btn fs-btn--primary fs-btn--sm no-underline">
+        <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+        <span class="hidden sm:inline">New booking</span>
+      </a>
+    <?php endif; ?>
+
+    <!-- Theme Toggle -->
+    <button
+      type="button"
+      data-theme-toggle
+      onclick="window.FMSTheme && window.FMSTheme.toggle()"
+      class="fs-icon-btn"
+      title="Toggle dark mode"
+      aria-label="Toggle dark mode"
+      aria-pressed="false"
+    >
+      <i class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+    </button>
+
+    <!-- Notification Bell -->
+    <button
+      type="button"
+      class="fs-icon-btn relative"
+      title="Notifications"
+      aria-label="Notifications"
+    >
+      <i class="fa-regular fa-bell text-sm" aria-hidden="true"></i>
+      <?php if ($hasNotifications): ?>
+        <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--status-critical-fg)] ring-2 ring-[var(--color-surface)]"></span>
+      <?php endif; ?>
+    </button>
+
+    <!-- PROFILE PILL -->
+    <div class="flex items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-sunken)] py-1 pl-3 pr-1">
+      <div class="hidden leading-tight md:block">
+        <div class="max-w-[10rem] truncate text-xs font-semibold text-[var(--color-text)]">
+          <?= htmlspecialchars($userName) ?>
+        </div>
+        <div class="text-[10px] capitalize text-[var(--color-text-muted)]">
+          <?= htmlspecialchars(str_replace('_', ' ', (string) $role)) ?>
+        </div>
+      </div>
+      <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-700)] text-[10px] font-bold text-white">
+        <?= htmlspecialchars($userInitials) ?>
+      </div>
+    </div>
   </div>
 </header>
-
-<!-- JAVASCRIPT FOR CLOCK & DROPDOWNS -->
-<script>
-  // Real-time Clock Script
-  function updateHeaderClock() {
-    const clockElement = document.getElementById('headerClock');
-    if (!clockElement) return;
-    
-    const now = new Date();
-    let hours = now.getHours();
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    
-    hours = hours % 12;
-    hours = hours ? hours : 12;
-    
-    clockElement.textContent = `${hours}:${minutes} ${ampm}`;
-  }
-  updateHeaderClock();
-  setInterval(updateHeaderClock, 1000);
-
-  // Dropdown Toggle Script
-  function toggleHeaderDropdown(event, menuId) {
-    event.stopPropagation();
-    const targetMenu = document.getElementById(menuId);
-    
-    // Close other open dropdowns
-    document.querySelectorAll('.header-dropdown > div').forEach(menu => {
-      if (menu.id !== menuId) menu.classList.add('hidden');
-    });
-
-    targetMenu.classList.toggle('hidden');
-  }
-
-  // Close dropdowns when clicking outside
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.header-dropdown > div').forEach(menu => {
-      menu.classList.add('hidden');
-    });
-  });
-</script>

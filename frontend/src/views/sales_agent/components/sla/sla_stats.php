@@ -10,67 +10,47 @@ $pdf_path    = is_array($sla_contract) ? ($sla_contract['pdf_path'] ?? '') : '';
 
 if (!$has_lookup) {
     $result_label = '—';
-    $result_class = 'text-slate-900';
-    $result_hint  = 'Maglagay ng Inquiry ID';
+    $result_class = 'text-[var(--color-text)]';
+    $result_hint  = 'Enter an inquiry ID to begin';
 } elseif ($sla_exists) {
     $result_label = 'Found';
-    $result_class = 'text-emerald-600';
-    $result_hint  = 'May existing SLA contract';
+    $result_class = 'text-[var(--status-success-fg)]';
+    $result_hint  = 'Existing SLA contract';
 } else {
-    $result_label = 'Not Found';
-    $result_class = 'text-rose-600';
-    $result_hint  = 'Walang SLA contract';
+    $result_label = 'Not found';
+    $result_class = 'text-[var(--status-critical-fg)]';
+    $result_hint  = 'No SLA contract';
 }
 ?>
-<!-- SLA STAT STRIP (dashboard card style) -->
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- SLA STAT STRIP -->
+<div class="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
 
-    <!-- 1. Lookup Result -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Lookup Result</span>
-            <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xs">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-        </div>
-        <h3 id="stat-result" class="text-xl font-extrabold <?php echo $result_class; ?>"><?php echo htmlspecialchars($result_label); ?></h3>
-        <p class="text-[11px] text-slate-500 mt-1"><?php echo htmlspecialchars($result_hint); ?></p>
+    <!-- 1. Lookup result -->
+    <div class="fs-kpi">
+        <span class="fs-kpi__label">Lookup result</span>
+        <span id="stat-result" class="fs-kpi__value <?php echo $result_class; ?>"><?php echo htmlspecialchars($result_label); ?></span>
+        <span class="fs-kpi__hint"><?php echo htmlspecialchars($result_hint); ?></span>
     </div>
 
-    <!-- 2. Contract No -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Contract No</span>
-            <div class="w-8 h-8 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center text-xs">
-                <i class="fa-solid fa-file-contract"></i>
-            </div>
-        </div>
-        <h3 id="stat-contract-no" class="text-lg font-extrabold text-slate-900 truncate"><?php echo htmlspecialchars($contract_no === '' ? '—' : $contract_no); ?></h3>
-        <p class="text-[11px] text-slate-500 mt-1">SLA reference</p>
+    <!-- 2. Contract number -->
+    <div class="fs-kpi">
+        <span class="fs-kpi__label">Contract no.</span>
+        <span id="stat-contract-no" class="fs-kpi__value truncate text-xl"><?php echo htmlspecialchars($contract_no === '' ? '—' : $contract_no); ?></span>
+        <span class="fs-kpi__hint">SLA reference</span>
     </div>
 
-    <!-- 3. Status -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Status</span>
-            <div class="w-8 h-8 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-xs">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-        </div>
-        <h3 id="stat-status" class="text-xl font-extrabold text-slate-900 capitalize"><?php echo htmlspecialchars($status === '' ? '—' : $status); ?></h3>
-        <p class="text-[11px] text-slate-500 mt-1">Current state</p>
+    <!-- 3. Contract status -->
+    <div class="fs-kpi">
+        <span class="fs-kpi__label">Status</span>
+        <span id="stat-status" class="fs-kpi__value capitalize"><?php echo htmlspecialchars($status === '' ? '—' : $status); ?></span>
+        <span class="fs-kpi__hint">Current state</span>
     </div>
 
-    <!-- 4. PDF Ready -->
-    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">PDF Ready</span>
-            <div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-xs">
-                <i class="fa-solid fa-file-pdf"></i>
-            </div>
-        </div>
-        <h3 id="stat-pdf" class="text-xl font-extrabold <?php echo !empty($pdf_path) ? 'text-emerald-600' : 'text-slate-900'; ?>"><?php echo !empty($pdf_path) ? 'Yes' : '—'; ?></h3>
-        <p class="text-[11px] text-slate-500 mt-1">Generated document</p>
+    <!-- 4. PDF ready -->
+    <div class="fs-kpi">
+        <span class="fs-kpi__label">PDF ready</span>
+        <span id="stat-pdf" class="fs-kpi__value <?php echo !empty($pdf_path) ? 'text-[var(--status-success-fg)]' : 'text-[var(--color-text)]'; ?>"><?php echo !empty($pdf_path) ? 'Yes' : '—'; ?></span>
+        <span class="fs-kpi__hint">Generated document</span>
     </div>
 
 </div>

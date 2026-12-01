@@ -1,19 +1,19 @@
 <!-- CREATE NEW LEAD MODAL -->
-<div id="newLeadModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+<div id="newLeadModal" role="dialog" aria-modal="true" aria-label="New lead" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
   <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
 
     <!-- MODAL HEADER -->
     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-bold">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-[var(--color-accent-500)] flex items-center justify-center text-lg font-bold">
           <i class="fa-solid fa-user-plus"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-slate-900">Add New Lead</h3>
-          <p class="text-xs text-slate-400">Fill in the primary client details below</p>
+          <p class="text-xs text-[var(--color-text-muted)]">Fill in the primary client details below</p>
         </div>
       </div>
-      <button type="button" onclick="closeLeadModal()" class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
+      <button type="button" onclick="closeLeadModal()" class="w-8 h-8 rounded-full bg-slate-50 text-[var(--color-text-muted)] hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -106,7 +106,7 @@
         <button type="button" onclick="closeLeadModal()" class="px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 transition-colors">
           Cancel
         </button>
-        <button type="submit" id="submitLeadBtn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all active:scale-95 flex items-center gap-2">
+        <button type="submit" id="submitLeadBtn" class="px-5 py-2.5 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white text-xs font-bold rounded-xl shadow-sm transition-all active:scale-95 flex items-center gap-2">
           <span>Save Lead</span>
         </button>
       </div>

@@ -21,11 +21,11 @@
         <div class="grid grid-cols-2 gap-3 mb-4">
           <div class="bg-slate-50 p-3 rounded-lg border border-slate-200/80">
             <span class="text-[11px] text-slate-500 block">Next Month Forecast</span>
-            <span id="forecast-next-month" class="text-lg font-bold text-blue-600">₱0.00</span>
+            <span id="forecast-next-month" class="text-lg font-bold text-[var(--color-accent-500)]">₱0.00</span>
           </div>
           <div class="bg-slate-50 p-3 rounded-lg border border-slate-200/80">
             <span class="text-[11px] text-slate-500 block">Next Quarter Forecast</span>
-            <span id="forecast-next-quarter" class="text-lg font-bold text-indigo-600">₱0.00</span>
+            <span id="forecast-next-quarter" class="text-lg font-bold text-[var(--color-accent-500)]">₱0.00</span>
           </div>
         </div>
 

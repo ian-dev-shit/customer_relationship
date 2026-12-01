@@ -1,4 +1,4 @@
-<div class="bg-[#F7F7F2] p-8 rounded-3xl mb-8 font-sans text-[#1A1A1A]">
+<div class="bg-[var(--color-surface-sunken)] p-8 rounded-3xl mb-8 font-sans text-[var(--color-text)]">
   <!-- KANBAN BOARD  -->
   <div class="flex gap-6 overflow-x-auto pb-4 custom-scrollbar">
 
@@ -18,10 +18,10 @@
         
         <!-- COLUMN HEADER -->
         <div class="flex items-center justify-between px-1">
-          <h4 class="text-xl font-medium tracking-tight text-[#1A1A1A]"><?= $col['title'] ?></h4>
-          <div class="flex items-center gap-2 border border-[#E5E5DF] bg-white px-3 py-1 rounded-xl text-sm font-medium">
+          <h4 class="text-xl font-medium tracking-tight text-[var(--color-text)]"><?= $col['title'] ?></h4>
+          <div class="flex items-center gap-2 border border-[var(--color-border)] bg-white px-3 py-1 rounded-xl text-sm font-medium">
             <span id="count-<?= $col['key'] ?>">0</span>
-            <svg class="w-3.5 h-3.5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[var(--color-text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
             </svg>
           </div>

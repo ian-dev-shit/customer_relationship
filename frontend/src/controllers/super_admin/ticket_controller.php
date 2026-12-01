@@ -47,13 +47,13 @@ if (!function_exists('getTicketStatusBadge')) {
     {
         switch (strtolower(trim((string) $status))) {
             case 'for_account':
-                return 'bg-amber-100 text-amber-700 border-amber-200';
+                return 'fs-badge--warning';
             case 'created':
-                return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+                return 'fs-badge--success';
             case 'inactive':
-                return 'bg-slate-100 text-slate-600 border-slate-200';
+                return 'fs-badge--neutral';
             default:
-                return 'bg-slate-100 text-slate-700 border-slate-200';
+                return 'fs-badge--neutral';
         }
     }
 }

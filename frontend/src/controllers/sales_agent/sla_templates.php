@@ -217,7 +217,7 @@ if (!function_exists('getSlaTemplateBadge')) {
     function getSlaTemplateBadge($is_active)
     {
         return $is_active
-            ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
-            : 'bg-slate-100 text-slate-500 border-slate-200';
+            ? 'fs-badge--success'
+            : 'fs-badge--neutral';
     }
 }

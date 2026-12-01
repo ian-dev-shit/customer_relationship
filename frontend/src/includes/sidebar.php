@@ -20,7 +20,7 @@ $navSections = $sidebar['navSections'];
 <div id="sidebarOverlay" class="fixed inset-0 bg-slate-950/60 z-30 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
 
 <!-- SIDEBAR NAVIGATION CONTAINER -->
-<aside id="sidebar" class="group w-20 hover:w-64 bg-[#080e1e] text-slate-300 min-h-screen flex flex-col justify-between p-4 border-r border-slate-800 shrink-0 z-40 transition-all duration-300 ease-in-out -translate-x-full md:translate-x-0 fixed md:relative overflow-x-hidden">
+<aside id="sidebar" class="group w-20 hover:w-64 bg-[var(--color-brand-900)] text-slate-300 min-h-screen flex flex-col justify-between p-4 border-r border-slate-800 shrink-0 z-40 transition-all duration-300 ease-in-out -translate-x-full md:translate-x-0 fixed md:relative overflow-x-hidden">
     <div class="space-y-6">
         
         <!-- Brand Logo & Dynamic Badge -->
@@ -29,8 +29,8 @@ $navSections = $sidebar['navSections'];
                 <img src="../../../assets/image/new_logo.png" alt="Priority Handling logo" class="w-full h-full object-contain p-1">
             </div>
             <div class="leading-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                <h1 class="text-[12px] font-black tracking-wider text-white uppercase">PRIORITY <span class="text-brand-blue">HANDLING</span></h1>
-                <span class="text-[9px] text-blue-400 uppercase tracking-widest font-bold"><?= $portalLabel ?></span>
+                <h1 class="text-[12px] font-black tracking-wider text-white uppercase">PRIORITY <span class="text-[var(--color-accent-300)]">HANDLING</span></h1>
+                <span class="text-[10px] text-[var(--color-accent-300)] uppercase tracking-widest font-bold"><?= $portalLabel ?></span>
             </div>
         </div>
 
@@ -38,7 +38,7 @@ $navSections = $sidebar['navSections'];
         <nav class="space-y-4 text-xs font-medium">
             <?php foreach ($navSections as $sectionTitle => $items): ?>
                 <div>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-2 block mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-2 block mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
                         <?= htmlspecialchars($sectionTitle) ?>
                     </span>
                     <ul class="space-y-1">
@@ -46,9 +46,9 @@ $navSections = $sidebar['navSections'];
                             $isActive = ($activePage === $key);
                             $hasSubmenu = isset($item['submenu']) && is_array($item['submenu']);
                             $linkClass = $isActive 
-                                ? 'bg-blue-600/20 text-white rounded-xl font-semibold border border-blue-500/30 shadow-sm' 
-                                : 'text-slate-400 hover:text-white hover:bg-white/5 rounded-lg';
-                            $iconClass = $isActive ? 'text-blue-400' : 'text-slate-400';
+                                ? 'fs-nav-active font-semibold'
+                                : 'text-[var(--color-text-muted)] hover:text-white fs-nav-idle rounded-lg';
+                            $iconClass = $isActive ? 'text-[var(--color-accent-300)]' : 'text-[var(--color-text-muted)]';
                         ?>
                             <li>
                                 <?php if ($hasSubmenu): ?>
@@ -67,11 +67,11 @@ $navSections = $sidebar['navSections'];
                                     <ul id="sub-<?= $key ?>" class="hidden pl-8 pr-2 py-1 space-y-1 opacity-0 group-hover:opacity-100 transition-all">
                                         <?php foreach ($item['submenu'] as $subKey => $subItem): 
                                             $isSubActive = ($activePage === $subKey);
-                                            $subLinkClass = $isSubActive ? 'text-white font-semibold bg-white/10' : 'text-slate-400 hover:text-white hover:bg-white/5';
-                                            $subIconClass = $isSubActive ? 'text-blue-400' : 'text-slate-500 group-hover/sub:text-slate-300';
+                                            $subLinkClass = $isSubActive ? 'text-white font-semibold bg-white/10' : 'text-[var(--color-text-muted)] hover:text-white hover:bg-white/5';
+                                            $subIconClass = $isSubActive ? 'text-[var(--color-accent-300)]' : 'text-slate-500 group-hover/sub:text-slate-300';
                                         ?>
                                             <li>
-                                                <a href="<?= $subItem['url'] ?>" class="flex items-center gap-2.5 py-1.5 px-2.5 text-[11px] <?= $subLinkClass ?> rounded-lg transition-colors whitespace-nowrap group/sub">
+                                                <a href="<?= $subItem['url'] ?>" class="flex items-center gap-2.5 py-1.5 px-2.5 text-xs <?= $subLinkClass ?> rounded-lg transition-colors whitespace-nowrap group/sub">
                                                     <?php if (isset($subItem['icon'])): ?>
                                                         <i class="fa-solid <?= $subItem['icon'] ?> text-xs <?= $subIconClass ?> w-4 text-center shrink-0"></i>
                                                     <?php endif; ?>
@@ -91,7 +91,7 @@ $navSections = $sidebar['navSections'];
                                             </span>
                                         </span>
                                         <?php if (isset($item['badge'])): ?>
-                                            <span class="<?= $item['badgeColor'] ?? 'bg-blue-500/20 text-blue-400' ?> font-bold px-1.5 py-0.5 rounded text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                            <span class="<?= $item['badgeColor'] ?? 'bg-white/10 text-[var(--color-accent-300)]' ?> font-bold px-1.5 py-0.5 rounded text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                                 <?= $item['badge'] ?>
                                             </span>
                                         <?php endif; ?>
@@ -110,7 +110,7 @@ $navSections = $sidebar['navSections'];
         <?php if ($userRole === 'customer'): ?>
             <!-- SLA Widget (Customer Only) -->
             <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-hidden">
-                <div class="flex justify-between items-center text-[10px] font-semibold text-slate-400 mb-1.5 whitespace-nowrap">
+                <div class="flex justify-between items-center text-[10px] font-semibold text-[var(--color-text-muted)] mb-1.5 whitespace-nowrap">
                     <span>SLA compliance</span>
                     <span class="text-emerald-400 font-bold">94%</span>
                 </div>
@@ -124,7 +124,7 @@ $navSections = $sidebar['navSections'];
         <div class="flex items-center justify-between p-2 bg-slate-900/80 border border-slate-800 rounded-xl">
             <div class="flex items-center gap-2.5 min-w-0">
                 <!-- Dynamic Initials -->
-                <div class="w-9 h-9 bg-purple-600/20 text-purple-400 font-bold rounded-lg flex items-center justify-center text-xs border border-purple-500/30 shrink-0">
+                <div class="w-9 h-9 bg-white/10 text-white font-bold rounded-lg flex items-center justify-center text-xs border border-white/15 shrink-0">
                     <?= htmlspecialchars($initials) ?>
                 </div>
                 
@@ -133,7 +133,7 @@ $navSections = $sidebar['navSections'];
                     <h4 class="text-xs font-bold text-white truncate">
                         <?= htmlspecialchars($displayName) ?>
                     </h4>
-                    <span class="text-[10px] text-slate-400 block truncate">
+                    <span class="text-[11px] text-[var(--color-text-muted)] block truncate">
                         <?= $userRole === 'sales_agent' 
                             ? 'Sales Agent • ' . htmlspecialchars($agentId) 
                             : htmlspecialchars($displayName) . ' • Acct #' . htmlspecialchars($agentId) ?>
@@ -143,10 +143,10 @@ $navSections = $sidebar['navSections'];
             
             <!-- Theme Toggle + Logout -->
             <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <button type="button" data-theme-toggle onclick="window.FMSTheme && window.FMSTheme.toggle()" title="Toggle dark mode" class="text-slate-400 hover:text-white p-1.5 transition-colors">
+                <button type="button" data-theme-toggle onclick="window.FMSTheme && window.FMSTheme.toggle()" title="Toggle dark mode" class="text-[var(--color-text-muted)] hover:text-white p-1.5 transition-colors">
                     <i class="fa-solid fa-moon text-sm"></i>
                 </button>
-                <a href="logout.php" id="logoutBtn" title="Logout" class="text-slate-400 hover:text-red-400 p-1.5 transition-colors">
+                <a href="logout.php" id="logoutBtn" title="Logout" class="text-[var(--color-text-muted)] hover:text-red-400 p-1.5 transition-colors">
                     <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
                 </a>
             </div>

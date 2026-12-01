@@ -11,7 +11,7 @@
 
         tableBody.innerHTML = `
             <tr>
-                <td colspan="6" class="text-center py-10 text-slate-400">
+                <td colspan="6" class="fs-td py-10 text-center text-[var(--color-text-muted)]">
                     <i class="fa-solid fa-circle-notch fa-spin text-xl mb-2"></i>
                     <p>Loading accounts...</p>
                 </td>
@@ -26,7 +26,7 @@
             if (data.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="text-center py-10 text-slate-400">
+                        <td colspan="6" class="fs-td py-10 text-center text-[var(--color-text-muted)]">
                             <i class="fa-solid fa-shield-halved text-2xl text-emerald-500/50 mb-2"></i>
                             <p>No restricted user records found.</p>
                         </td>
@@ -37,35 +37,35 @@
             tableBody.innerHTML = data.map(user => {
                 const isRestricted = user.is_restricted;
                 const statusBadge = isRestricted 
-                    ? `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase inline-flex items-center gap-1.5"><i class="fa-solid fa-lock text-[9px]"></i> Restricted</span>`
-                    : `<span class="bg-emerald-50 text-emerald-600 border border-emerald-200 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase inline-flex items-center gap-1.5"><i class="fa-solid fa-unlock text-[9px]"></i> Active</span>`;
+                    ? `<span class="fs-badge fs-badge--critical"><i class="fa-solid fa-lock text-[10px]"></i> Restricted</span>`
+                    : `<span class="fs-badge fs-badge--success"><i class="fa-solid fa-unlock text-[10px]"></i> Active</span>`;
 
                 const lastAttempt = user.last_attempt_at ? formatDate(user.last_attempt_at) : 'N/A';
                 const restrictedUntil = user.restricted_until ? formatDate(user.restricted_until) : 'Indefinite / Permanent';
 
                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="p-4 font-semibold text-slate-800">
+                    <tr>
+                        <td class="fs-td font-semibold text-[var(--color-text)]">
                             <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-envelope text-slate-400 text-xs"></i>
+                                <i class="fa-solid fa-envelope text-[var(--color-text-muted)] text-xs"></i>
                                 ${escapeHtml(user.email)}
                             </div>
                         </td>
-                        <td class="p-4 text-center">
-                            <span class="font-mono font-bold px-2 py-1 bg-slate-100 rounded-lg border border-slate-200 ${user.failed_attempts >= 5 ? 'text-red-600 border-red-200 bg-red-50' : 'text-amber-600'}">
+                        <td class="fs-td text-center">
+                            <span class="fs-badge fs-num ${user.failed_attempts >= 5 ? 'fs-badge--critical' : 'fs-badge--warning'}">
                                 ${user.failed_attempts} / 5
                             </span>
                         </td>
-                        <td class="p-4">${statusBadge}</td>
-                        <td class="p-4 text-slate-500 text-[11px]">${lastAttempt}</td>
-                        <td class="p-4 text-slate-500 text-[11px]">${isRestricted ? restrictedUntil : '-'}</td>
-                        <td class="p-4 text-center">
+                        <td class="fs-td">${statusBadge}</td>
+                        <td class="fs-td text-[11px]">${lastAttempt}</td>
+                        <td class="fs-td text-[11px]">${isRestricted ? restrictedUntil : '-'}</td>
+                        <td class="fs-td text-center">
                             ${isRestricted || user.failed_attempts > 0 ? `
-                                <button onclick="unrestrictUser('${escapeHtml(user.email)}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl transition text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                                <button onclick="unrestrictUser('${escapeHtml(user.email)}')" class="fs-btn fs-btn--primary fs-btn--sm">
                                     <i class="fa-solid fa-lock-open"></i> Unlock Account
                                 </button>
                             ` : `
-                                <span class="text-slate-400 text-[11px]">No Action Needed</span>
+                                <span class="text-[11px] text-[var(--color-text-muted)]">No action needed</span>
                             `}
                         </td>
                     </tr>
@@ -74,7 +74,7 @@
 
         } catch (err) {
             showAlert(err.message, "error");
-            tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-red-500">${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="fs-td py-8 text-center text-[var(--status-critical-fg)]">${err.message}</td></tr>`;
         }
     }
 

@@ -12,14 +12,14 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
 ?>
 <style>
     :root {
-      --primary-navy: #0e1e38;
-      --navy-header: #0d1b36;
-      --border-color: #1a1a1a;
-      --border-light: #bbb;
-      --btn-blue: #1c4290;
-      --btn-blue-hover: #153475;
-      --logo-teal: #1aa0d8;
-      --bg-page: #f4f6f9;
+      --primary-navy: var(--color-brand-700, #0e1e38);
+      --navy-header: var(--color-brand-800, #0d1b36);
+      --border-color: var(--color-border-strong, #cbd4e3);
+      --border-light: var(--color-border, #e2e7ef);
+      --btn-blue: var(--color-accent-600, #1c4290);
+      --btn-blue-hover: var(--color-accent-700, #153475);
+      --logo-teal: var(--color-accent-300, #9cc0ff);
+      --bg-page: var(--color-canvas, #f4f6f9);
     }
 
     * {
@@ -74,7 +74,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
 
     .logo-tagline {
       font-size: 8.5px;
-      color: #666;
+      color: var(--color-text-secondary, #475569);
       font-style: italic;
       font-weight: 500;
     }
@@ -82,7 +82,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .company-details {
       font-size: 9.5px;
       line-height: 1.45;
-      color: #333;
+      color: var(--color-text, #0f172a);
     }
 
     .company-details p {
@@ -142,7 +142,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .field-label {
       font-size: 9px;
       font-weight: 700;
-      color: #333;
+      color: var(--color-text, #0f172a);
       text-transform: uppercase;
       margin-bottom: 2px;
       display: block;
@@ -151,7 +151,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .line-input {
       width: 100%;
       border: none;
-      border-bottom: 1px solid #777;
+      border-bottom: 1px solid var(--color-border-strong, #cbd4e3);
       outline: none;
       font-size: 11px;
       font-family: inherit;
@@ -166,7 +166,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .select-input {
       width: 100%;
       border: none;
-      border-bottom: 1px solid #777;
+      border-bottom: 1px solid var(--color-border-strong, #cbd4e3);
       outline: none;
       font-size: 11px;
       font-family: inherit;
@@ -214,10 +214,10 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .terms-disclaimer {
       font-size: 7.5px;
       line-height: 1.25;
-      color: #555;
+      color: var(--color-text-secondary, #475569);
       text-transform: uppercase;
       font-weight: 600;
-      border-top: 1px solid #ccc;
+      border-top: 1px solid var(--color-border, #e2e7ef);
       padding-top: 6px;
       margin-top: auto;
     }
@@ -238,13 +238,13 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
     .sig-label {
       font-size: 8px;
       font-weight: 700;
-      color: #444;
+      color: var(--color-text-secondary, #475569);
       text-transform: uppercase;
       margin-top: 3px;
     }
 
     .date-box-input {
-      border: 1px solid #999;
+      border: 1px solid var(--color-border-strong, #cbd4e3);
       padding: 4px 6px;
       font-size: 10px;
       width: 100%;
@@ -262,9 +262,9 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
       font-size: 8.5px;
       text-align: center;
       padding: 4px 6px;
-      color: #333;
+      color: var(--color-text, #0f172a);
       border-bottom: 1px solid var(--border-color);
-      background-color: #fafafa;
+      background-color: var(--color-surface-sunken, #f1f5f9);
     }
 
     .pod-grid {
@@ -340,7 +340,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
 
     .custom-textarea {
       width: 100%;
-      border: 1px solid #777;
+      border: 1px solid var(--color-border-strong, #cbd4e3);
       padding: 6px;
       font-size: 10px;
       font-family: inherit;
@@ -411,7 +411,7 @@ $customer_id = $booking_customer_id_preset ?? $_SESSION['customer_id'] ?? $_SESS
       letter-spacing: 0.5px;
       text-transform: uppercase;
       text-align: center;
-      color: #111;
+      color: var(--color-text, #0f172a);
     }
 
     .submit-container {

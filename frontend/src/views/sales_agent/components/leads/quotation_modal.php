@@ -1,14 +1,14 @@
 <!-- FREIGHT QUOTATION MODAL -->
-<div id="quotationModal" class="fixed inset-0 z-50 hidden bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div id="quotationModal" role="dialog" aria-modal="true" aria-label="Generate freight quotation" class="fixed inset-0 z-50 hidden bg-[rgba(11,21,48,0.6)] backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-gray-100">
 
         <!-- Modal Header -->
-        <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
+        <div class="px-6 py-4 bg-[var(--color-brand-700)] text-white flex justify-between items-center">
             <div>
                 <h3 class="text-lg font-bold">Generate Freight Quotation</h3>
-                <p class="text-xs text-slate-400">Fill out details and item charges to send via email</p>
+                <p class="text-xs text-[var(--color-text-muted)]">Fill out details and item charges to send via email</p>
             </div>
-            <button onclick="closeQuotationModal()" class="text-slate-400 hover:text-white transition-colors">
+            <button onclick="closeQuotationModal()" class="text-[var(--color-text-muted)] hover:text-white transition-colors">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
@@ -57,7 +57,7 @@
                 <div class="flex justify-between items-center mb-2">
                     <label class="text-xs font-bold text-slate-700 uppercase">Particulars / Charges Breakdown</label>
                     <button type="button" onclick="addQuotationRow()"
-                            class="px-3 py-1 bg-blue-50 text-blue-600 hover:bg-blue-100 text-xs font-bold rounded-md transition-colors flex items-center gap-1">
+                            class="px-3 py-1 bg-blue-50 text-[var(--color-accent-500)] hover:bg-blue-100 text-xs font-bold rounded-md transition-colors flex items-center gap-1">
                         <i class="fa-solid fa-plus text-[10px]"></i> Add Charge Item
                     </button>
                 </div>
@@ -109,7 +109,7 @@
                     Cancel
                 </button>
                 <button type="submit" id="btnSubmitQuotation"
-                        class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-md flex items-center gap-2">
+                        class="px-5 py-2 bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white rounded-lg text-xs font-semibold shadow-md flex items-center gap-2">
                     <span>Send Official Quotation</span>
                 </button>
             </div>

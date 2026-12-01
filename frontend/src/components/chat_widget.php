@@ -13,13 +13,12 @@ if ($user_role === 'sales_agent') {
 }
 ?>
 
-<!-- Tailwind CSS & Lucide Icons -->
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <!-- FLOATING CHAT BUTTON -->
 <div class="fixed bottom-5 right-5 z-50">
-    <button id="toggleChatBtn" class="relative bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition flex items-center justify-center">
+    <button id="toggleChatBtn" class="relative bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white p-4 rounded-full shadow-2xl transition flex items-center justify-center">
         <i data-lucide="message-square" class="w-6 h-6"></i>
         
         <!-- COUNTER BADGE PARA SA SALES AGENT -->
@@ -88,7 +87,7 @@ if ($user_role === 'sales_agent') {
                 class="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-blue-500"
                 required
             >
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+            <button type="submit" class="bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-700)] text-white px-4 py-2 rounded-lg text-sm font-semibold">
                 Send
             </button>
         </form>
@@ -129,7 +128,7 @@ if ($user_role === 'sales_agent') {
         
         div.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
         div.innerHTML = `
-            <div class="${isMe ? 'bg-blue-600 text-white' : 'bg-gray-800 text-gray-200 border border-gray-700'} p-2.5 rounded-xl max-w-[80%]">
+            <div class="${isMe ? 'bg-[var(--color-accent-600)] text-white' : 'bg-gray-800 text-gray-200 border border-gray-700'} p-2.5 rounded-xl max-w-[80%]">
                 ${text}
             </div>
         `;

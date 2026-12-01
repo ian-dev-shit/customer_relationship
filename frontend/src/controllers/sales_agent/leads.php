@@ -55,24 +55,34 @@ $kpis = ($kpi_response['status_code'] == 200) ? ($kpi_response['data']['data'] ?
 $has_next = ($page_count === $limit);
 $has_prev = ($page > 1);
 
-// 5. Helper para sa status badge styles
+// 5. Helper para sa status badge styles.
+// Isang semantic tone lang ang binabalik; ang visual ay galing sa
+// .fs-badge component sa assets/css/tokens.css. Huwag magdagdag ng bagong
+// hue para sa bawat stage — saturation ay para sa exceptions lang.
 function getLeadStatusBadge($status)
 {
-    switch (strtolower(trim($status))) {
+    switch (strtolower(trim((string) $status))) {
         case 'new_inquiry':
-            return 'bg-purple-100 text-purple-700 border-purple-200';
+            return 'fs-badge--info';       // new work, needs triage
         case 'qualifying':
-            return 'bg-amber-100 text-amber-700 border-amber-200';
+            return 'fs-badge--neutral';    // active stage
         case 'quote_sent':
-            return 'bg-blue-100 text-blue-700 border-blue-200';
+            return 'fs-badge--info';       // active quote
         case 'negotiation':
-            return 'bg-indigo-100 text-indigo-700 border-indigo-200';
+            return 'fs-badge--neutral';    // active stage
         case 'closed_won':
-            return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            return 'fs-badge--success';    // delivered / won
         case 'closed_lost':
-            return 'bg-rose-100 text-rose-700 border-rose-200';
+            return 'fs-badge--neutral';    // closed, no action
         default:
-            return 'bg-slate-100 text-slate-700 border-slate-200';
+            return 'fs-badge--neutral';
     }
+}
+
+/** Human label for a lead status (sentence case, no shouting). */
+function getLeadStatusLabel($status)
+{
+    $label = str_replace('_', ' ', (string) $status);
+    return ucfirst(strtolower(trim($label)));
 }
 ?>

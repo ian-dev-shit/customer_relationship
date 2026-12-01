@@ -217,29 +217,37 @@ html.dark .hover\:bg-indigo-600:hover { background-color: #d9dbdf; }
 html.dark .border-blue-500\/30,
 html.dark .border-blue-500\/40 { border-color: var(--dm-accent-soft); }
 
-/* 7b. Tinted pill / icon backgrounds -> neutral graphite ---------------- */
+/* 7b. Tinted status surfaces keep their meaning in dark ----------------- */
 html.dark .bg-blue-50,
 html.dark .bg-blue-100,
 html.dark .bg-blue-100\/70,
 html.dark .bg-indigo-50,
 html.dark .bg-indigo-100,
+html.dark .bg-sky-50,
+html.dark .bg-sky-100 { background-color: #101C2E; }
+
 html.dark .bg-emerald-50,
-html.dark .bg-emerald-100,
+html.dark .bg-emerald-100 { background-color: #10241C; }
+
 html.dark .bg-red-50,
 html.dark .bg-red-100,
 html.dark .bg-rose-50,
-html.dark .bg-rose-100,
+html.dark .bg-rose-100 { background-color: #2A1414; }
+
 html.dark .bg-amber-50,
-html.dark .bg-amber-100,
-html.dark .bg-sky-50,
-html.dark .bg-sky-100 { background-color: var(--dm-surface-2); }
+html.dark .bg-amber-100 { background-color: #2A2110; }
 
 html.dark .border-blue-50,
 html.dark .border-blue-100,
+html.dark .border-blue-200 { border-color: #1D3556; }
 html.dark .border-emerald-50,
 html.dark .border-emerald-100,
+html.dark .border-emerald-200 { border-color: #1C4A38; }
 html.dark .border-red-50,
-html.dark .border-amber-200\/60 { border-color: var(--dm-border); }
+html.dark .border-red-200,
+html.dark .border-rose-200 { border-color: #4E2020; }
+html.dark .border-amber-200,
+html.dark .border-amber-200\/60 { border-color: #4A3A12; }
 
 /* 7c. Status hues kept on TEXT only ------------------------------------- */
 html.dark .text-emerald-600 { color: #34d399; }

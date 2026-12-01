@@ -19,7 +19,7 @@
                 <i class="fa-solid fa-location-dot text-sky-400 text-[10px]"></i> Makati City, Philippines
             </span>
             <span class="text-emerald-400 font-medium flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Open 24/7
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Open 24/7
             </span>
         </div>
     </div>

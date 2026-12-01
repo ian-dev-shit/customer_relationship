@@ -15,7 +15,7 @@
         </div>
 
         <h3 class="text-base font-bold text-white mb-1">Confirm Logout</h3>
-        <p class="text-xs text-slate-400 mb-6 leading-relaxed">Are you sure you want to sign out of your account?</p>
+        <p class="text-xs text-[var(--color-text-muted)] mb-6 leading-relaxed">Are you sure you want to sign out of your account?</p>
 
         <div class="grid grid-cols-2 gap-3">
           <button id="cancelLogoutBtn" type="button" 
@@ -38,7 +38,7 @@
         </div>
 
         <h4 class="text-xs font-semibold text-white tracking-wide" id="logoutStatusText">Logging out...</h4>
-        <p class="text-[10px] text-slate-400 mt-1">Clearing secure session variables</p>
+        <p class="text-[10px] text-[var(--color-text-muted)] mt-1">Clearing secure session variables</p>
       </div>
 
     </div>
