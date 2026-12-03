@@ -9,6 +9,7 @@ from app.routes.sales_agent.leads import leads_router
 from app.routes.sales_agent.call_report_route import call_report_router
 from app.routes.sales_agent.shipment_router import shipment_router
 from app.routes.sales_agent.campaign_router import campaign_router
+from app.routes.sales_agent.sla_template_route import sla_template_router
 
 #======== End of Sales Agent Routes ========#
 from app.routes.admin.admin import router as admin_router
@@ -36,7 +37,7 @@ from app.routes.customers.dashboard import router as customer_dashboard_router
 app = FastAPI(
     title="CRM & Business Control API",
     description="Backend API for Customer Relationship and Business Control System",
-    version="1.0.0"
+    version="2.0.0"
 )
 
 
@@ -78,6 +79,8 @@ app.include_router(monitoring_router)
 app.include_router(super_admin_ticket_router)
 app.include_router(customer_account_router)
 app.include_router(customer_dashboard_router)
+app.include_router(sla_template_router)
+
 # 3. Simple Root Route 
 @app.get("/")
 def read_root():

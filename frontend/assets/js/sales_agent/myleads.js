@@ -17,6 +17,14 @@ document.addEventListener('DOMContentLoaded', () => {
       updateValueChip(val);
     });
   }
+
+  // Toggle SLA Reason field base sa Contract Type
+  const contractTypeSelect = document.getElementById('modalContractTypeSelect');
+  if (contractTypeSelect) {
+    contractTypeSelect.addEventListener('change', function () {
+      toggleSlaReason(this.value);
+    });
+  }
 });
 
 const STAGE_ORDER = ['new_inquiry', 'qualifying', 'quote_sent', 'negotiation', 'closed_won', 'closed_lost'];
@@ -78,6 +86,14 @@ function togglePickupFields(status) {
   }
 }
 
+function toggleSlaReason(contractType) {
+  const reasonField = document.getElementById('slaReasonField');
+  if (!reasonField) return;
+
+  const isSla = String(contractType || '').toLowerCase().trim() === 'sla';
+  reasonField.classList.toggle('hidden', !isSla);
+}
+
 function generateInitials(name) {
   if (!name || name === 'N/A') return '--';
   const cleanName = name.trim();
@@ -110,6 +126,12 @@ function restrictStatusDropdown(currentStatus) {
   });
 }
 
+// Value formatter: empty/placeholder -> "None"
+function displayValue(value) {
+  const s = (value === null || value === undefined) ? '' : String(value).trim();
+  return ['', 'string', 'null', 'undefined', 'n/a', 'none'].includes(s.toLowerCase()) ? 'None' : s;
+}
+
 function openViewModal(lead) {
   console.log("OPENING MODAL WITH DATA:", lead);
 
@@ -126,32 +148,40 @@ function openViewModal(lead) {
   }
 
   // 3. Contact Info
-  const contact = lead.contact_person || lead.contact || 'N/A';
-  const email = lead.email || 'N/A';
-  const phone = lead.phone_number || lead.phone || 'N/A';
+  const contact = displayValue(lead.contact_person || lead.contact);
+  const email = displayValue(lead.email);
+  const phone = displayValue(lead.phone_number || lead.phone);
 
   document.getElementById('modalContact').innerText = contact;
   document.getElementById('modalEmail').innerText = email;
   document.getElementById('modalPhone').innerText = phone;
-  document.getElementById('modalPlatform').innerText = (lead.platform_used === 'Google Forms') ? 'Gmail' : (lead.platform_used || 'N/A');
-  document.getElementById('modalService').innerText = lead.service_type || lead.service || 'N/A';
-  document.getElementById('modalRoute').innerText = (lead.origin || 'N/A') + ' ➔ ' + (lead.destination || 'N/A');
-  document.getElementById('modalHandling').innerText = lead.handling || 'N/A';
-  document.getElementById('modalServices').innerText = lead.service || 'N/A';
+  document.getElementById('modalPlatform').innerText = (lead.platform_used === 'Google Forms') ? 'Gmail' : displayValue(lead.platform_used);
+  document.getElementById('modalService').innerText = displayValue(lead.service_type || lead.service);
+  document.getElementById('modalRoute').innerText = displayValue(lead.origin) + ' ➔ ' + displayValue(lead.destination);
+  document.getElementById('modalHandling').innerText = displayValue(lead.handling);
+  document.getElementById('modalServices').innerText = displayValue(lead.service);
 
-  // 4. Action Buttons 
-  const emailBtn = document.getElementById('contactModalEmailBtn');
-  const emailText = document.getElementById('contactModalEmailText');
-  if (emailBtn && emailText) {
-    emailText.innerText = email;
-    emailBtn.href = (email !== 'N/A') ? `mailto:${email}` : '#';
+  // Contract details (editable sa form sa ibaba)
+  const contractType = String(lead.contract_type || 'standard_tc').toLowerCase().trim();
+  const contractTypeSelect = document.getElementById('modalContractTypeSelect');
+  if (contractTypeSelect) {
+    contractTypeSelect.value = contractType === 'sla' ? 'sla' : 'standard_tc';
   }
 
-  const phoneBtn = document.getElementById('contactModalPhoneBtn');
-  const phoneText = document.getElementById('contactModalPhoneText');
-  if (phoneBtn && phoneText) {
-    phoneText.innerText = phone;
-    phoneBtn.href = (phone !== 'N/A') ? `tel:${phone}` : '#';
+  const slaReasonInput = document.getElementById('modalSlaReasonInput');
+  if (slaReasonInput) {
+    slaReasonInput.value = lead.sla_reason || '';
+  }
+
+  toggleSlaReason(contractType);
+
+  // 4. Action Button (Email only; walang Call Client)
+  const emailBtn = document.getElementById('drawerEmailBtn');
+  if (emailBtn) {
+    const hasEmail = email !== 'None';
+    emailBtn.href = hasEmail ? `mailto:${lead.email}` : '#';
+    emailBtn.classList.toggle('opacity-50', !hasEmail);
+    emailBtn.classList.toggle('pointer-events-none', !hasEmail);
   }
 
   // 5. Cargo Details
@@ -200,6 +230,8 @@ async function handleStatusUpdate(e) {
   const cargoDetails = document.getElementById('modalCargo')?.value.trim();
   const pickupAddress = document.getElementById('modalPickupAddress')?.value.trim();
   const pickupDateTime = document.getElementById('modalPickupDateTime')?.value;
+  const contractType = document.getElementById('modalContractTypeSelect')?.value || 'standard_tc';
+  const slaReason = (document.getElementById('modalSlaReasonInput')?.value || '').trim();
 
   if (newStatus === 'closed_won') {
     if (!pickupAddress || !pickupDateTime) {
@@ -222,13 +254,19 @@ async function handleStatusUpdate(e) {
     estimated_price: priceVal ? parseFloat(priceVal) : 0,
     cargo_details: cargoDetails || null,
     pickup_address: pickupAddress || null,
-    pickup_datetime: pickupDateTime ? new Date(pickupDateTime).toISOString() : null
+    pickup_datetime: pickupDateTime ? new Date(pickupDateTime).toISOString() : null,
+    contract_type: contractType,
+    // '' (hindi null) para ma-clear talaga ang lumang reason; nilalagpasan kasi ng backend ang None.
+    sla_reason: contractType === 'sla' ? slaReason : ''
   };
 
   try {
-    const response = await fetch(`${window.APP_CONFIG.API_BASE_URL}/api/v1/leads/${leadId}/status`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+    const response = await fetch(`${window.APP_CONFIG.API_BASE_URL}/api/sales/leads/${encodeURIComponent(leadId)}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + (window.APP_CONFIG.ACCESS_TOKEN || '')
+      },
       body: JSON.stringify(payload)
     });
 

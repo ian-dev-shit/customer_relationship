@@ -4,6 +4,7 @@ anyio==4.14.1
 APScheduler==3.11.3
 bcrypt==5.0.0
 brotli==1.2.0
+cachetools==8.0.2
 certifi==2026.6.17
 cffi==2.1.0
 charset-normalizer==3.4.9

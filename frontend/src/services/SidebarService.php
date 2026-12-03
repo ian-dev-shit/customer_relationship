@@ -23,7 +23,7 @@ class SidebarService
         $firstName = $this->session['first_name'] ?? '';
         $lastName  = $this->session['last_name'] ?? '';
         $userRole  = $this->session['role'] ?? 'sales_agent';
-        $agentId   = $this->session['agent_id'] ?? 'SA-014';
+        $agentId   = $this->session['employee_id'] ?? 'SA-014';
 
         // Ipasa ang $userRole para tama ang API na tatawagin
         $apiStats   = $this->fetchApiStats($userRole);
@@ -52,12 +52,12 @@ class SidebarService
         if (function_exists('make_api_request')) {
             if ($role === 'admin') {
                 // Fetch Close-Won Tickets na 'for account' pa lang mula sa FastAPI
-                $ticketRes = make_api_request('/api/v1/admin/close-won-tickets', 'GET');
+                $ticketRes = make_api_request('/api/v1/admin/close-won-tickets', 'GET'); # babalikan kita
                 $ticketsData = $ticketRes['data'] ?? [];
                 $tickets = count($ticketsData);
             } else {
                 // Fetch Sales Agent Stats
-                $response = make_api_request('/api/v1/leads/stats', 'GET');
+                $response = make_api_request('/api/sales/leads', 'GET'); # Okay na di pa pala
                 $data = $response['data'] ?? [];
                 
                 $leads  = (int)($data['all'] ?? 0);
@@ -214,9 +214,12 @@ class SidebarService
                             'badge' => (string)$leads, 
                             'badgeColor' => 'bg-purple-500/20 text-purple-400'
                         ],
-                        'kanban' => ['label' => 'Sales Board', 
-                                     'icon' => 'fa-columns', 
-                                     'url' => '/src/views/sales_agent/kanban.php'],
+                        'SLA Contracts' => ['label' => 'SLA Contracts', 
+                                     'icon' => 'fa-file-contract', 
+                                     'url' => '/src/views/sales_agent/sla_contracts.php'],
+                        'SLA Templates' => ['label' => 'SLA Templates', 
+                                     'icon' => 'fa-copy', 
+                                     'url' => '/src/views/sales_agent/sla_templates.php']
                     ],
                     'ACCOUNTS & CLIENTS' => [
                         'accounts_group' => [

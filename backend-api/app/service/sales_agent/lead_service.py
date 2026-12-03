@@ -2,6 +2,7 @@ from typing import Optional
 from fastapi import HTTPException, status
 from app.supabase_config.supabase import supabase_secondary
 from datetime import datetime, timezone
+from app.service.sales_agent.dashboard_service import clear_kpi_cache
 
 async def get_filtered_inquiries(
     status_filter: Optional[str] = None,
@@ -52,6 +53,9 @@ async def update_inquiry_by_id(inquiry_code_or_id: str, update_data: dict, curre
         clean_data = {k: v for k, v in update_data.items() if v is not None}
         
         update_res = supabase_secondary.table("inquiries").update(clean_data).eq("id", actual_uuid).execute()
+
+        if update_res and update_res.data:
+            clear_kpi_cache()  
         
         return update_res.data[0] if update_res and update_res.data else None
     except HTTPException as he:

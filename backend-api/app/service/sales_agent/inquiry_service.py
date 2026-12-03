@@ -1,7 +1,8 @@
 from app.supabase_config.supabase import supabase_secondary
 from app.service.audit_service import log_audit
-from app.service.notification_service import NotificationService  # <-- I-import ang NotificationService
+from app.service.notification_service import NotificationService  
 from datetime import datetime, timezone
+from app.service.sales_agent.dashboard_service import clear_kpi_cache
 
 async def create_manual_inquiry(payload_dict: dict, current_user, client_ip: str):
     try:
@@ -44,6 +45,8 @@ async def create_manual_inquiry(payload_dict: dict, current_user, client_ip: str
 
         if not inserted_data:
             raise Exception("Failed to insert manual inquiry into database.")
+
+        clear_kpi_cache()  
 
         # 4. Mag-log ng audit para kay sales agent
         await log_audit(
