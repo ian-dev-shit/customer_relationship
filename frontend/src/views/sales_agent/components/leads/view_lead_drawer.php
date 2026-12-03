@@ -131,7 +131,7 @@
 
         <!-- CONTRACT DETAILS -->
         <div class="space-y-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-accent-050)] p-3.5">
-          <span class="block text-xs font-semibold text-[var(--color-brand-700)]"><i class="fa-solid fa-file-contract mr-1" aria-hidden="true"></i> Contract details</span>
+          <span class="block text-xs font-semibold text-[var(--color-brand-400)]"><i class="fa-solid fa-file-contract mr-1" aria-hidden="true"></i> Contract details</span>
           <div>
             <label class="fs-label">Contract Type</label>
             <select id="modalContractTypeSelect"
@@ -161,7 +161,7 @@
 
         <!-- PICKUP DETAILS (shows only when status = closed_won) -->
         <div id="pickupFieldsSection" class="hidden space-y-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-accent-050)] p-3.5">
-          <span class="block text-xs font-semibold text-[var(--color-brand-700)]"><i class="fa-solid fa-truck-ramp-box mr-1" aria-hidden="true"></i> Pickup details</span>
+          <span class="block text-xs font-semibold text-[var(--color-brand-400)]"><i class="fa-solid fa-truck-ramp-box mr-1" aria-hidden="true"></i> Pickup details</span>
           <div>
             <label class="fs-label">Pickup Address</label>
             <textarea id="modalPickupAddress" name="pickup_address" rows="2" placeholder="Enter complete pickup address..."

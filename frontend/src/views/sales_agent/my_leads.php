@@ -82,7 +82,6 @@ include_once '../../includes/header.php';
 
     <!-- MODALS -->
     <?php include_once 'components/leads/view_lead_drawer.php'; ?>
-    <?php include_once 'components/leads/new_lead_modal.php'; ?>
     <?php include_once 'components/leads/quotation_modal.php'; ?>
     <?php include_once 'components/leads/contact_modal.php'; ?>
     <?php include_once 'components/leads/shipment_modal.php'; ?>
@@ -94,7 +93,4 @@ include_once '../../includes/header.php';
 <?php include_once '../../includes/footer.php'; ?>
 
 <!-- SALES AGENT CUSTOM JS -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="../../../assets/js/components/alert.js"></script>
 <script src="../../../assets/js/sales_agent/myleads.js"></script>
-<script src="../../../assets/js/sales_agent/new_leads.js"></script>

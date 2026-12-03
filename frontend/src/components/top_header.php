@@ -155,3 +155,12 @@ if ($role === 'admin') {
     </div>
   </div>
 </header>
+
+<?php if ($role === 'sales_agent' || $role === 'sales'): ?>
+  <!-- NEW INQUIRY / LEAD MODAL (available on every sales-agent page) -->
+  <?php include_once __DIR__ . '/../views/sales_agent/components/leads/new_lead_modal.php'; ?>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/assets/js/components/alert.js"></script>
+  <script src="/assets/js/sales_agent/new_leads.js"></script>
+<?php endif; ?>
